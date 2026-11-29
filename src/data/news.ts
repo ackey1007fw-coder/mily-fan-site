@@ -1,4 +1,4 @@
-import { seasideStudioStoryNewsImage } from "./seasideStudioStoryPhoto.ts";
+import { seasideStudioStoryNewsImages } from "./seasideStudioStoryPhoto.ts";
 import { yamaokayaNewsImages } from "./yamaokayaPhotos.ts";
 import {
   yamaokayaNightDriveVideo,
@@ -315,10 +315,11 @@ export const news: NewsItem[] = [
     date: "2026-11-29",
     activityIds: ["radio"],
     title: "今日のスタジオから📻 『湘南シーサイドサークル』テーマは【若気の至り】",
-    body: "11月29日（日）の『湘南シーサイドサークル』（FM湘南マジックウェイブ 85.6MHz、10:00〜13:00）のスタジオ写真が、番組公式InstagramのStoryで紹介されました。\n\nスタジオで撮られたみりぃたちの1枚に、「こちらからお聴きいただけます」の案内と、本日のテーマ【若気の至り】が添えられています。\n\n写真はこの記事とギャラリーに掲載しています。聴取やお便りは、下のFM公式リンクからどうぞ。",
+    body: "11月29日（日）の『湘南シーサイドサークル』（FM湘南マジックウェイブ 85.6MHz、10:00〜13:00）のスタジオ写真が、番組公式InstagramのStoryで紹介されました。\n\nスタジオで撮られたみりぃたちの1枚には、「こちらからお聴きいただけます」の案内と、本日のテーマ【若気の至り】。もう1枚は、マイクの前でくま耳フィルターをかけた1コマに、「メールはこちらからお送りいただけます」の文字が添えられています。\n\n写真2点をこの記事とギャラリーに掲載しています。聴取やお便りは、下のFM公式リンクからどうぞ。",
     sourceLabel: "湘南シーサイドサークル公式Instagram Story（11月29日）",
     additionalSources: [{ label: "FM公式の番組情報", url: radioProgram.programUrl }],
-    media: seasideStudioStoryNewsImage,
+    media: seasideStudioStoryNewsImages[0],
+    additionalMedia: [seasideStudioStoryNewsImages[1]],
     relatedUrl: radioProgram.listenUrl,
     ctaLabel: "ラジオを聴く（FM公式）",
     additionalCtas: [

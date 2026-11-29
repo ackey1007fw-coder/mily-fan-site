@@ -88,6 +88,7 @@ describe("media collection", () => {
     // 縦・正方形・16:9など、4/3以外の元構図を保持する写真だけがaspectを持つ。
     const explicitAspects = new Set([
       "mily-b283-01",
+      "mily-b283-02",
       "mily-b281-01",
       "mily-b281-02",
       "mily-b281-03",
