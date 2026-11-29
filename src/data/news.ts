@@ -1,3 +1,4 @@
+import { seasideStudioStoryNewsImages } from "./seasideStudioStoryPhoto.ts";
 import { yamaokayaNewsImages } from "./yamaokayaPhotos.ts";
 import {
   yamaokayaNightDriveVideo,
@@ -74,6 +75,7 @@ import {
   campusGirlsPatonVoteLink,
   missCircleWebVoteLink,
   missCircleSemifinalWebVoteLink,
+  links,
 } from "./links.ts";
 import {
   eventStory20260821,
@@ -305,7 +307,26 @@ export function newsDisplayMedia(item: NewsItem): NewsMedia[] {
   );
 }
 
+const SEASIDE_CIRCLE_INSTAGRAM_URL = links.find(({ id }) => id === "fm-smw-ssc-instagram")!.url;
+
 export const news: NewsItem[] = [
+  {
+    id: "2026-11-29-radio-seasidecircle-studio-story",
+    date: "2026-11-29",
+    activityIds: ["radio"],
+    title: "今日のスタジオから📻 『湘南シーサイドサークル』テーマは【若気の至り】",
+    body: "11月29日（日）の『湘南シーサイドサークル』（FM湘南マジックウェイブ 85.6MHz、10:00〜13:00）のスタジオ写真が、番組公式InstagramのStoryで紹介されました。\n\nスタジオで撮られたみりぃたちの1枚には、「こちらからお聴きいただけます」の案内と、本日のテーマ【若気の至り】。もう1枚は、マイクの前でくま耳フィルターをかけた1コマに、「メールはこちらからお送りいただけます」の文字が添えられています。\n\n写真2点をこの記事とギャラリーに掲載しています。聴取やお便りは、下のFM公式リンクからどうぞ。",
+    sourceLabel: "湘南シーサイドサークル公式Instagram Story（11月29日）",
+    additionalSources: [{ label: "FM公式の番組情報", url: radioProgram.programUrl }],
+    media: seasideStudioStoryNewsImages[0],
+    additionalMedia: [seasideStudioStoryNewsImages[1]],
+    relatedUrl: radioProgram.listenUrl,
+    ctaLabel: "ラジオを聴く（FM公式）",
+    additionalCtas: [
+      { label: "番組にお便りを送る（FM公式）", url: RADIO_KAWAII_MESSAGE_FORM_URL },
+      { label: "番組公式Instagramを見る", url: SEASIDE_CIRCLE_INSTAGRAM_URL },
+    ],
+  },
   {
     id: "2026-11-26-instagram-yamaokaya-umihotaru",
     date: "2026-11-26",

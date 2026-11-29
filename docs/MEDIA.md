@@ -1,3 +1,27 @@
+## b283：2026-11-29 『湘南シーサイドサークル』番組公式Instagram Storyのスタジオ写真
+
+- 出典は番組公式Instagram（@seasidecircle）のStory（2026-11-29、トークテーマ【若気の至り】の放送日）。オーナー提供の動画から切り出した、閲覧UIを含まないクリーンな全画面フレーム（720×1280）を原本とした。Story共有URLは一時的なため、公開コード・文書には残さず、出典は非リンクのStoryラベルとする。
+- 01：スタジオの3人が写る1枚に、Story内の文字「こちらからお聴きいただけます」「FM85.6Mhz 湘南マジックウェイブ 湘南シーサイドサークル」「本日のテーマ【若気の至り】」。02：ヘッドホンをつけてマイクの前にいる1人にくま耳フィルターをかけた1コマに、「メールはこちらからお送りいただけます」。リンクスタンプの遷移先は推測しない。写っている人の並び・名前は本文とaltに書かない。
+- NEWS `2026-11-29-radio-seasidecircle-studio-story`（01を代表、02を追加メディア）とGallery（media.ts）に掲載（`src/data/seasideStudioStoryPhoto.ts`、`provenance: "owner-provided"`、`sourceUrl: null`、`sourceDate: "2026-11-29"`）。縦構図のまま、クロップ・補正・生成はしていない。公開派生は `pnpm media:build` で生成し、メタデータは除去。
+- 02（受領名 `seasidecircle_story2_20261129.jpg`）は、依頼文の説明（4人のプリクラ風集合写真）と受領画像の内容が一致しなかったため一度保留したが、オーナーが2026-11-29に受領画像のまま両方の掲載を明示依頼したため追加した。説明は画像に写っている範囲だけで書いた。
+
+| 原本・公開派生 | 寸法 | Bytes | SHA256 |
+| --- | --- | ---: | --- |
+| media/original/mily-b283-01-20261129-seasidecircle-studio.jpg | 720×1280 | 202434 | b4cb8e8949a4d098926cf954dace018445f39b43eae7c1309e2aaa8022b044d1 |
+| public/media/gallery/mily-b283-01-20261129-seasidecircle-studio-1600.jpg | 720×1280 | 128430 | c8142470c2dc6bdf16eabcd0cc07e67042f612745462ea55fc128292936ac718 |
+| public/media/gallery/mily-b283-01-20261129-seasidecircle-studio-1600.webp | 720×1280 | 86064 | f42118baea09367d1651ac67c5560c827e785f6d4428e6d5c5d8f19fd7f27aa0 |
+| public/media/gallery/mily-b283-01-20261129-seasidecircle-studio-480.jpg | 480×853 | 69635 | c5c1072c2592ff741a0594d0a116b484d32b008013427004b464c9a3a248a4ea |
+| public/media/gallery/mily-b283-01-20261129-seasidecircle-studio-480.webp | 480×853 | 51748 | 0de4b21e6a1447bcd679c99c45775027b44f7af331ed0262e3a348d6b8db5878 |
+| public/media/gallery/mily-b283-01-20261129-seasidecircle-studio-960.jpg | 720×1280 | 128430 | c8142470c2dc6bdf16eabcd0cc07e67042f612745462ea55fc128292936ac718 |
+| public/media/gallery/mily-b283-01-20261129-seasidecircle-studio-960.webp | 720×1280 | 86064 | f42118baea09367d1651ac67c5560c827e785f6d4428e6d5c5d8f19fd7f27aa0 |
+| media/original/mily-b283-02-20261129-seasidecircle-bear-filter.jpg | 720×1280 | 110665 | 839b592c2e56d6f19e6eef035b09c929d130111cd68859009c8fa457880bf440 |
+| public/media/gallery/mily-b283-02-20261129-seasidecircle-bear-filter-1600.jpg | 720×1280 | 82276 | 1c65e0e693d75ee9d3eb232ff519c5680b79930aec9224a702b56edc7a989f04 |
+| public/media/gallery/mily-b283-02-20261129-seasidecircle-bear-filter-1600.webp | 720×1280 | 48732 | e2f713b9c16707928f88b6d8d3950409a3ceb701607155db6a1c9c28a78b0362 |
+| public/media/gallery/mily-b283-02-20261129-seasidecircle-bear-filter-480.jpg | 480×853 | 46582 | 213d5f6888e6c38e97b19bf2d462f81e681e5258d562a4ab834dafb9a93e43bb |
+| public/media/gallery/mily-b283-02-20261129-seasidecircle-bear-filter-480.webp | 480×853 | 30368 | d07f9e2537e9e5e2932e6b98655b776bd30ada5fb8ffae0d02e4409655e84357 |
+| public/media/gallery/mily-b283-02-20261129-seasidecircle-bear-filter-960.jpg | 720×1280 | 82276 | 1c65e0e693d75ee9d3eb232ff519c5680b79930aec9224a702b56edc7a989f04 |
+| public/media/gallery/mily-b283-02-20261129-seasidecircle-bear-filter-960.webp | 720×1280 | 48732 | e2f713b9c16707928f88b6d8d3950409a3ceb701607155db6a1c9c28a78b0362 |
+
 ## b282：2026-11-26 山岡家と海ほたる 本人Instagram投稿
 
 - 出典は本人のInstagram投稿（2026-11-26 02:50 JST投稿、https://www.instagram.com/p/DgM7i3xE_Bv/）。オーナー指定により取得。

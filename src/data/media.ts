@@ -33,6 +33,7 @@ import { komorebiShootPhotos } from "./komorebiShootPhotos.ts";
 import { movieNightPhotos } from "./movieNightPhotos.ts";
 import { recordCafeMilyPhotos } from "./recordCafeMilyPhotos.ts";
 import { storyOhayoPhotos } from "./storyOhayoPhoto.ts";
+import { seasideStudioStoryPhotos } from "./seasideStudioStoryPhoto.ts";
 import { autumnLeavesPhotos } from "./autumnLeavesPhotos.ts";
 import { godivaNanaPhotos } from "./godivaNanaPhotos.ts";
 import { redRidingHoodPhotos } from "./redRidingHoodPhotos.ts";
@@ -92,6 +93,7 @@ export const media: MediaItem[] = [
   ...storyOhayoPhotos,
   ...autumnLeavesPhotos,
   ...redRidingHoodPhotos,
+  ...seasideStudioStoryPhotos,
   ...yamaokayaPhotos,
   ...finalistForestPhotos,
   ...komorebiShootPhotos,
