@@ -18,6 +18,12 @@
  *   （https://www.showroom-live.com/r/circle2026_0734）。終了時刻は未確認。
  * - 日付・時刻は JST。確認済み終了時刻がある枠は終了時に非表示にし、
  *   終了時刻が未確認の枠だけ開始から約3時間を表示上限にします。
+ * - 2026-12-02 23:00〜23:55 は本人X（2026-12-02 18:08 JST、
+ *   https://x.com/Mily_chan36/status/2128053691135787424）の夜枠告知。
+ *   本文は時間変更の告知。終了時刻は告知画像の記載。
+ *   告知画像はNEWS（b284）に掲載し、この予定データには埋め込まない。
+ *   SHOWROOM登録予定は同日23:00開始のみ（終了時刻なし）。
+ *   変更前の時刻はこの投稿に再掲がないため書かない。
  */
 import { fourthRoundStreamSchedule } from "./fourthRoundStreamSchedule.ts";
 
@@ -64,7 +70,30 @@ export const streamSchedule: StreamSlot[] = [
   { date: "2026-09-12", time: "14:40", endTime: "15:10" },
   { date: "2026-09-12", time: "21:00", endTime: "22:00" },
   { date: "2026-09-13", time: "22:30" },
+  {
+    date: "2026-12-02",
+    time: "23:00",
+    endTime: "23:55",
+    note: "夜枠。本人Xの時間変更告知（終了23:55は告知画像）",
+  },
 ];
+
+
+/**
+ * 開始が 2026-12-02 23:00 の枠だけに、本人X告知の終了時刻を補う。
+ * 別時刻の枠は動かさない。終了時刻が既にある枠も上書きしない。
+ */
+export function withDecember2NightAnnouncedEnd<T extends StreamSlot>(slots: T[]): T[] {
+  return slots.map((slot) =>
+    slot.date === "2026-12-02" && slot.time === "23:00" && !slot.endTime
+      ? {
+          ...slot,
+          endTime: "23:55",
+          note: [slot.note, "終了23:55は12月2日の本人X告知画像に基づきます。"].filter(Boolean).join(" / "),
+        }
+      : slot,
+  );
+}
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;

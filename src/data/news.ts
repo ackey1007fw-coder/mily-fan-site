@@ -311,6 +311,34 @@ const SEASIDE_CIRCLE_INSTAGRAM_URL = links.find(({ id }) => id === "fm-smw-ssc-i
 
 export const news: NewsItem[] = [
   {
+    id: "2026-12-02-showroom-night-time-change",
+    date: "2026-12-02",
+    activityIds: ["live-stream"],
+    title: "今夜のSHOWROOM夜枠は23:00〜23:55",
+    body: "12月2日18:08（日本時間）、みりぃがXで配信時間の変更を告知しました。白い猫耳のカチューシャと白い手袋で、夜枠の時間を見せる写真です。画像には「夜枠」「23:00〜23:55」と書かれています。\n\nSHOWROOMの次回配信登録は12月2日23:00です。登録予定に終了時刻はありません。終了23:55は、本人Xの告知画像の記載に基づきます。\n\nこの写真を記事に掲載しています。開始は前後することがあります。最新の案内は本人XとSHOWROOMでご確認ください。",
+    notes: [
+      "終了23:55は本人Xの告知画像の記載です。",
+      "SHOWROOMの登録予定で確認できるのは開始23:00です。実配信の記録ではありません。",
+    ],
+    source: "https://x.com/Mily_chan36/status/2128053691135787424",
+    sourceLabel: "みりぃ本人のX投稿と写真を見る（12月2日）",
+    media: {
+      kind: "image",
+      src: "/media/news/mily-b284-01-20261202-night-slot.jpg",
+      width: 626,
+      height: 1200,
+      alt: "白い猫耳のカチューシャと白い手袋をつけ、両手を頬の近くに添えたみりぃ。上部に「夜枠」、下部に「23:00〜23:55」と書かれている",
+    },
+    additionalSources: [
+      {
+        label: "みりぃのSHOWROOM",
+        url: "https://www.showroom-live.com/r/circle2026_0734",
+      },
+    ],
+    url: "https://www.showroom-live.com/r/circle2026_0734",
+    ctaLabel: "SHOWROOMで見る",
+  },
+  {
     id: "2026-11-29-radio-seasidecircle-studio-story",
     date: "2026-11-29",
     activityIds: ["radio"],

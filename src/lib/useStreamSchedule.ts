@@ -3,6 +3,7 @@ import {
   isValidSlot,
   streamSchedule,
   upcomingSlots,
+  withDecember2NightAnnouncedEnd,
   type StreamSlot,
 } from "../data/streamSchedule.ts";
 import { useShowroomLive } from "./useMilyRealtimeStatus.ts";
@@ -220,7 +221,11 @@ export function useStreamSchedule(): StreamScheduleView {
 
   useSupportEventClock();
   const now = Date.now();
-  return withFinalStreamAnnouncedEnd(withShowroomNext(toStreamScheduleView(fetched, streamSchedule, now), live, now), now);
+  const view = withFinalStreamAnnouncedEnd(withShowroomNext(toStreamScheduleView(fetched, streamSchedule, now), live, now), now);
+  return {
+    ...view,
+    slots: upcomingSlots([], withDecember2NightAnnouncedEnd(view.slots), now),
+  };
 }
 
 const dateFmt = new Intl.DateTimeFormat("ja-JP", {

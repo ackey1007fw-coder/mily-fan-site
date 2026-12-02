@@ -20,6 +20,7 @@ import { galleryVideos } from "../../src/data/galleryVideos.ts";
 import { media } from "../../src/data/media.ts";
 
 const newNewsIds = new Set([
+  "2026-12-02-showroom-night-time-change",
   "2026-11-29-radio-seasidecircle-studio-story",
   "2026-11-26-instagram-yamaokaya-umihotaru",
   "2026-11-25-instagram-finalist-announce",
