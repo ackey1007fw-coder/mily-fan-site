@@ -1,15 +1,17 @@
 import { contest } from "../data/contest";
 import { providedVoteVideo } from "../data/providedVoteVideo";
-import { missCircleFourthRoundWebVoteLink } from "../data/links";
-import { missCircleFourthRoundWebVote } from "../data/supportEvents";
-import { displayStatus } from "../lib/supportCalendar";
+import { missCircleFinalWebVoteDeadline } from "../data/supportEvents";
 import { useSupportEventClock } from "../lib/useSupportEventClock";
 import { ExternalLink } from "./ExternalLink";
+
+const { schedule: finalWebVoteSchedule } = missCircleFinalWebVoteDeadline;
+const finalWebVoteEnd = finalWebVoteSchedule.state === "confirmed-instant" ? Date.parse(finalWebVoteSchedule.at) : null;
 
 /** The video archive stays available after the voting window closes. */
 export function ProvidedVoteSupportVideo() {
   const now = useSupportEventClock();
-  const status = displayStatus(missCircleFourthRoundWebVote.schedule, now);
+  // 締切は「23:59まで」の最終ミリ秒を含む。
+  const voteOpen = finalWebVoteEnd !== null && now <= finalWebVoteEnd;
   if (!providedVoteVideo.published) return null;
 
   return (
@@ -24,11 +26,14 @@ export function ProvidedVoteSupportVideo() {
             オーナー提供の動画（5秒・音声なし）。撮影・投稿日時は未確認です。動画内の「3日目」は投稿時点の文言で、現在の日程を示すものではありません。動画内のリンク表示はタップできません。現在の投票案内は下の公式リンクからご確認ください。
           </figcaption>
         </figure>
-        {status === "live" ? (
-          <ExternalLink href={missCircleFourthRoundWebVoteLink.url} className="mt-4 inline-flex min-h-11 items-center justify-center rounded-full bg-sage px-5 py-3 text-sm font-semibold text-white">三橋莉子にWEB投票する（公式）</ExternalLink>
+        {voteOpen ? (
+          <div className="mt-4">
+            <p className="text-sm leading-7 text-ink-muted">ファイナルのWEB投票は12月6日 23:59まで（1日1票）。SHOWROOM審査は12月6日 21:59までです。</p>
+            <ExternalLink href={contest.entryUrl} className="mt-2 inline-flex min-h-11 items-center justify-center rounded-full bg-sage px-5 py-3 text-sm font-semibold text-white">公式ENTRY 734ページで投票する</ExternalLink>
+          </div>
         ) : (
           <div className="mt-4">
-            <p className="text-sm leading-7 text-ink-muted">{status === "ended" ? "四次審査のWEB投票期間は終了しました。最新の案内は公式ページをご確認ください。" : "投票の受付期間・最新の案内は公式ページをご確認ください。"}</p>
+            <p className="text-sm leading-7 text-ink-muted">ファイナルのWEB投票期間は終了しました。最新の案内は公式ページをご確認ください。</p>
             <ExternalLink href={contest.entryUrl} className="mt-2 inline-flex min-h-11 items-center font-semibold text-sage-deep underline">ENTRY 734・公式ページを見る</ExternalLink>
           </div>
         )}

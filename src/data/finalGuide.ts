@@ -1,0 +1,61 @@
+import { contest } from "./contest.ts";
+
+/**
+ * ホームと /support/ の上部に出す MISS CIRCLE 2026 ファイナル案内。
+ *
+ * 表示の切り替えは `finalGuidePhase` を書き換えるだけで行う。
+ * - "final"           : ファイナル審査中（〜2026-12-06）
+ * - "awaitingResults" : 審査終了後、表彰式まで（2026-12-07〜）
+ * - "result"          : 表彰式以降（2026-12-12〜）。結果の事実は公式発表を
+ *                        確認してから `result` の文言へ反映する。未確認の順位・
+ *                        受賞を書かない。
+ */
+export type FinalGuidePhase = "final" | "awaitingResults" | "result";
+
+export type FinalGuideContent = {
+  eyebrow: string;
+  heading: string;
+  lead: string;
+  /** 日程などの箇条書き。不要な段階では空配列。 */
+  items: string[];
+  cta: { label: string; url: string };
+  note: string;
+};
+
+export const finalGuidePhase: FinalGuidePhase = "final";
+
+const EYEBROW = "MISS CIRCLE 2026 · ENTRY No. 734";
+const NOTE = "日時は日本時間です。最新の案内は公式ページをご確認ください。ファン制作の非公式案内です。";
+
+export const finalGuideContent: Record<FinalGuidePhase, FinalGuideContent> = {
+  final: {
+    eyebrow: EYEBROW,
+    heading: "MISS CIRCLE 2026 ファイナル",
+    lead: "みりぃ（三橋莉子）は、ファイナリスト（Bブロック・ENTRY No. 734）として最終審査に挑んでいます。最後まで一緒に応援しましょう。",
+    items: [
+      "SHOWROOM審査：12月6日 21:59まで",
+      "WEB投票：12月6日 23:59まで（1日1票）",
+      "表彰式：12月12日 15:30・品川インターシティホール",
+    ],
+    cta: { label: "公式ENTRY 734ページで投票する", url: contest.entryUrl },
+    note: NOTE,
+  },
+  awaitingResults: {
+    eyebrow: EYEBROW,
+    heading: "MISS CIRCLE 2026 ファイナル",
+    lead: "ファイナルの審査は終了しました。結果の発表を一緒に待ちましょう。",
+    items: [],
+    cta: { label: "公式ENTRY 734ページを見る", url: contest.entryUrl },
+    note: NOTE,
+  },
+  result: {
+    eyebrow: EYEBROW,
+    heading: "MISS CIRCLE 2026 表彰式",
+    lead: "表彰式の結果は、公式の発表をご確認ください。",
+    items: [],
+    cta: { label: "公式ENTRY 734ページを見る", url: contest.entryUrl },
+    note: NOTE,
+  },
+};
+
+export const finalGuide: FinalGuideContent = finalGuideContent[finalGuidePhase];

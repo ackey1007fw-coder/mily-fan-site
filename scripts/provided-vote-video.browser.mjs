@@ -24,14 +24,14 @@ await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
 const origin = `http://127.0.0.1:${server.address().port}`;
 const browser = await chromium.launch({ headless: true });
 const videoPath = "/media/gallery/mily-b187-01-vote-support.mp4";
-const voteUrl = "https://liff.line.me/1656040756-GwmBkdPY/vote/misscircle2026/N/734";
+const entryUrl = "https://2026.misscircle.jp/entry/734";
+const voteButton = "公式ENTRY 734ページで投票する";
 const results = [];
 try {
   for (const width of [390, 1440]) for (const [state, time] of [
-    ["before", "2026-10-02T11:59:59.999+09:00"],
-    ["start", "2026-10-02T12:00:00+09:00"],
-    ["last-ms", "2026-10-12T23:59:59.999+09:00"],
-    ["ended", "2026-10-13T00:00:00+09:00"],
+    ["final", "2026-12-05T12:00:00+09:00"],
+    ["last-ms", "2026-12-06T23:59:59.999+09:00"],
+    ["ended", "2026-12-07T00:00:00+09:00"],
   ]) {
     const page = await browser.newPage({ viewport: { width, height: 900 } });
     const errors = []; page.on("pageerror", error => errors.push(error.message));
@@ -43,10 +43,11 @@ try {
     const video = card.locator(`video[src="${videoPath}"]`);
     assert.equal(await video.count(), 1, "Historical NEWS anchor retains its video at every boundary");
     assert.match(await card.innerText(), /撮影・投稿日時は未確認/);
-    assert.equal(await card.locator(`a[href="${voteUrl}"]`).count(), ["start", "last-ms"].includes(state) ? 1 : 0);
-    if (["before", "ended"].includes(state)) assert.equal(await card.locator('a[href="https://2026.misscircle.jp/entry/734"]').count(), 1);
+    assert.equal(await card.locator(`a[href="${entryUrl}"]`).count(), 1);
+    assert.equal(await card.getByText(voteButton).count(), state === "ended" ? 0 : 1);
+    assert.doesNotMatch(await card.innerText(), /四次審査/);
     if (state === "ended") {
-      assert.match(await card.innerText(), /WEB投票期間は終了しました/);
+      assert.match(await card.innerText(), /ファイナルのWEB投票期間は終了しました/);
       assert.equal(await page.locator("#fourth-round-guide").count(), 0);
       await page.clock.resume();
       await video.scrollIntoViewIfNeeded();
@@ -56,9 +57,9 @@ try {
     }
     if (state === "last-ms") {
       await page.clock.runFor(1);
-      await page.waitForFunction(url => !document.querySelector(`#vote-support-video a[href="${url}"]`), voteUrl);
+      await page.waitForFunction(() => document.querySelector("#vote-support-video")?.innerText.includes("WEB投票期間は終了しました"));
       assert.equal(await video.count(), 1, "Video survives the expiry timer without reloading");
-      assert.match(await card.innerText(), /WEB投票期間は終了しました/);
+      assert.equal(await card.getByText(voteButton).count(), 0);
     }
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     assert.deepEqual(errors, []);
