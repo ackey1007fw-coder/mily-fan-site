@@ -23,7 +23,9 @@ try {
   for (const [name, width, height] of [['mobile', 390, 844], ['desktop', 1440, 1000]]) {
     const page = await browser.newPage({ viewport: { width, height } });
     const errors = [];
-    page.on('pageerror', error => errors.push(error.message));
+    page.on('pageerror', error => { errors.push(error.message); console.log('PAGEERROR', JSON.stringify({ message: error.message, stack: error.stack, name })); });
+    page.on('console', msg => { if (msg.type() === 'error') console.log('CONSOLEERROR', JSON.stringify({ text: msg.text(), location: msg.location() })); });
+    page.on('frameattached', frame => console.log('FRAME', frame.url()));
     await page.goto('http://127.0.0.1:4175/news/', { waitUntil: 'networkidle' });
     const archiveIndex = sortNewsByDateDesc(news).findIndex(item => item.id === '2026-09-12-avatar-achievement-story');
     assert.ok(archiveIndex >= 0);
