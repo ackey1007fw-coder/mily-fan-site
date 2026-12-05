@@ -1,6 +1,6 @@
 import { ActivitiesGateway } from "./components/ActivitiesGateway";
 import { DataLabGateway } from "./components/DataLabGateway";
-import { PatonExTwoGuide } from "./components/PatonExTwoGuide";
+import { FinalGuide } from "./components/FinalGuide";
 import { ActivityBanner } from "./components/ActivityBanner";
 import { ChallengeConnection } from "./components/ChallengeConnection";
 import { Footer } from "./components/Footer";
@@ -36,7 +36,7 @@ export default function App() {
       <Header />
       <main id="main">
         <Hero />
-        <PatonExTwoGuide />
+        <FinalGuide />
         <PatonVoteGuide />
         <TodayDashboard />
         <AnnouncedStreamSchedule />

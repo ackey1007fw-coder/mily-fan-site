@@ -19,12 +19,14 @@ test("unknown timezone does not introduce a confirmed calendar or voting action"
   assert.equal(links.some(link => link.url === guide.entrantUrl), false);
 });
 
-test("dated NEWS leads to the guide and preserves the existing October 5 X item", () => {
+test("dated NEWS keeps the official source after the retired guide card and preserves the existing October 5 X item", () => {
   const item = news.find(item => item.id === "2026-10-05-paton-ex2-day2-guide");
   assert.ok(item);
   assert.equal(item.date, guide.date);
   assert.equal(item.source, guide.eventUrl);
-  assert.match(item.relatedUrl, /\/support\/#paton-ex2-day2-guide$/);
+  // /support/ のカードは2026-12-05にファイナル案内へ差し替えたため、消えたアンカーへ誘導しない。
+  assert.equal(item.relatedUrl, undefined);
+  assert.equal(item.ctaLabel, undefined);
   assert.equal(item.additionalCtas, undefined);
   assert.ok(news.find(item => item.id === "2026-10-05-car-vote-day-four-x"));
 });

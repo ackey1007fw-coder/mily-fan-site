@@ -315,6 +315,44 @@ export const missCircleFinalCeremony: SupportEvent = {
   priority: 90,
 };
 
+/**
+ * ファイナルの締切（2026-12-05 オーナー依頼で確認）。開始時刻は未確認なので
+ * 期間ではなく締切の瞬間だけを持つ。カレンダー・NOWへの追加は別判断とし、
+ * supportEvents 配列には入れない（投票応援動画セクションの表示切替で参照）。
+ */
+export const missCircleFinalWebVoteDeadline: SupportEvent = {
+  id: "miss-circle-2026-final-web-vote-deadline",
+  activityId: "miss-circle",
+  kind: "deadline",
+  title: "ファイナル WEB投票 締切",
+  note: "1日1票。公式ENTRY 734ページから投票できます。",
+  schedule: {
+    state: "confirmed-instant",
+    // 公式の「23:59まで」は最終分を含む。
+    at: "2026-12-06T23:59:59.999+09:00",
+    allDay: false,
+    timezone: "Asia/Tokyo",
+  },
+  source: "https://www.misscircle.jp/",
+  verifiedAt: "2026-12-05",
+};
+
+export const missCircleFinalShowroomDeadline: SupportEvent = {
+  id: "miss-circle-2026-final-showroom-deadline",
+  activityId: "miss-circle",
+  kind: "deadline",
+  title: "ファイナル SHOWROOM審査 締切",
+  schedule: {
+    state: "confirmed-instant",
+    // 公式の「21:59まで」は最終分を含む。
+    at: "2026-12-06T21:59:59.999+09:00",
+    allDay: false,
+    timezone: "Asia/Tokyo",
+  },
+  source: "https://www.misscircle.jp/",
+  verifiedAt: "2026-12-05",
+};
+
 export const campusGirlsFinalsExSnsReview: SupportEvent = {
   id: "campus-girls-finals-ex-sns-vol1-2026",
   activityId: "campus-girls",

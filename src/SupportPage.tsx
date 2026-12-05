@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { AnnouncedStreamSchedule } from "./components/AnnouncedStreamSchedule";
-import { PatonExTwoGuide } from "./components/PatonExTwoGuide";
+import { FinalGuide } from "./components/FinalGuide";
 import { ExternalLink } from "./components/ExternalLink";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
@@ -246,7 +246,7 @@ export default function SupportPage() {
         ) : null}
         <SupportHero />
         <AnnouncedStreamSchedule showSupportLink={false} />
-        <PatonExTwoGuide />
+        <FinalGuide />
         <ProvidedVoteSupportVideo />
         <FourthRoundSupportGuide />
         <PatonVoteGuide />
