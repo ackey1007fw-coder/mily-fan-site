@@ -31,10 +31,10 @@ export const finalGuideContent: Record<FinalGuidePhase, FinalGuideContent> = {
   final: {
     eyebrow: EYEBROW,
     heading: "MISS CIRCLE 2026 ファイナル",
-    lead: "みりぃ（三橋莉子）は、ファイナリスト（Bブロック・ENTRY No. 734）として最終審査に挑んでいます。最後まで一緒に応援しましょう。",
+    lead: "本日12月6日は、ファイナル最終日。みりぃ（三橋莉子）は、ファイナリスト（Bブロック・ENTRY No. 734）として最終審査に挑んでいます。最後まで一緒に応援しましょう。",
     items: [
-      "SHOWROOM審査：12月6日 21:59まで",
-      "WEB投票：12月6日 23:59まで（1日1票）",
+      "SHOWROOM最終枠：今夜20:50〜21:59（審査は12月6日 21:59まで）",
+      "WEB投票：本日12月6日 23:59まで（1日1票）",
       "表彰式：12月12日 15:30・品川インターシティホール",
     ],
     cta: { label: "公式ENTRY 734ページで投票する", url: contest.entryUrl },
