@@ -946,14 +946,13 @@ export const news: NewsItem[] = [
     dateBasis: "confirmed-on",
     activityIds: ["campus-girls"],
     title: "10月5日のPaton：無料拍手の確認案内",
-    body: "CAMPUS BOYS/GIRLS 2027 本選EX2②の公式掲載期間は10月5日0:00〜23:59（公式ページ表記）です。三橋莉子（みりぃ）の本人ページに「1日1回無料！拍手」（0コイン）が用意されています。ログインが必要で、「4倍拍手」（50コイン）は別の有料ギフトです。\n\nこの記録は10月5日分です。応援案内から公式ページで本人名・受付状況・コイン数をご確認ください。",
+    body: "CAMPUS BOYS/GIRLS 2027 本選EX2②の公式掲載期間は10月5日0:00〜23:59（公式ページ表記）です。三橋莉子（みりぃ）の本人ページに「1日1回無料！拍手」（0コイン）が用意されています。ログインが必要で、「4倍拍手」（50コイン）は別の有料ギフトです。\n\nこの記録は10月5日分です。本人名・受付状況・コイン数は公式ページでご確認ください。",
     notes: [
       "タイムゾーンと日付切替時刻は未確認のため、このサイトでは現在の受付状況を判定していません。",
+      "/support/ に掲載していた10月5日分の案内カードは、2026年12月5日にファイナル案内へ差し替えました。",
     ],
     source: patonExTwoDayTwo.eventUrl,
     sourceLabel: "Paton公式・本選EX2②",
-    relatedUrl: `${site.siteUrl}/support/#paton-ex2-day2-guide`,
-    ctaLabel: "10月5日分のPaton案内を見る",
   },
   {
     id: "2026-10-05-car-vote-day-four-x",
