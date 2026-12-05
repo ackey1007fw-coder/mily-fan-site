@@ -10,16 +10,9 @@ test("12/5 documentary-style reel NEWS keeps the confirmed details", () => {
   assert.equal(item.source, "https://www.instagram.com/reel/DgkMkuxP5xy/");
   assert.equal(item.sourceLabel, "みりぃ本人のInstagramリールを見る（12月5日）");
   assert.equal(item.activityIds, undefined);
-  for (const caption of [
-    "私のドキュメンタリー番組風リール見ていってね❓",
-    "「この女」",
-    "「全国最大級のミスコン ファイナリスト」",
-    "「平日は大学生」",
-    "「休日はラジオパーソナリティ」",
-    "「5時起き、22時帰宅は日課。」",
-    "「自分磨きをやめることはない」",
-    "「最近では、会う人会う人に目元を褒められるという」",
-  ]) {
-    assert.ok(item.body.includes(caption), caption);
-  }
+  assert.match(item.title, /PR/);
+  assert.match(item.body, /ドキュメンタリー番組風/);
+  assert.match(item.body, /まつ毛ケア/);
+  assert.match(item.body, /本人のInstagram/);
+  assert.doesNotMatch(item.body, /(?:起き、|帰宅|夜の車内)/);
 });
