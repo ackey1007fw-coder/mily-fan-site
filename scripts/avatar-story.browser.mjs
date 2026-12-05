@@ -22,6 +22,12 @@ try {
   browser = await chromium.launch({ headless: true });
   for (const [name, width, height] of [['mobile', 390, 844], ['desktop', 1440, 1000]]) {
     const page = await browser.newPage({ viewport: { width, height } });
+    // Keep the check hermetic: third-party embeds (TikTok / X players) load their own
+    // scripts, and their rate limits or SDK errors would surface as page errors that
+    // say nothing about this site. Same isolation as the other browser checks.
+    await page.route('**/*', route => new URL(route.request().url()).origin === 'http://127.0.0.1:4175'
+      ? route.continue()
+      : route.fulfill({ status: 204, body: '' }));
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.goto('http://127.0.0.1:4175/news/', { waitUntil: 'networkidle' });
