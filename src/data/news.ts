@@ -311,6 +311,14 @@ const SEASIDE_CIRCLE_INSTAGRAM_URL = links.find(({ id }) => id === "fm-smw-ssc-i
 
 export const news: NewsItem[] = [
   {
+    id: "2026-12-05-instagram-documentary-reel",
+    date: "2026-12-05",
+    title: "ドキュメンタリー番組風リール🎬 「この女、全国最大級のミスコン ファイナリスト」",
+    body: "12月5日夜、みりぃがInstagramで「私のドキュメンタリー番組風リール見ていってね❓」と、ドキュメンタリー番組風のリールを公開しました。\n\n「この女」のテロップから始まり、「全国最大級のミスコン ファイナリスト」「平日は大学生」「休日はラジオパーソナリティ」と、いまのみりぃが番組の紹介のように映し出されていきます。大学でお弁当を食べる姿、ヘッドホン姿、夜の車内、鏡の前で手をふる姿、メイクの時間と、毎日の場面がテンポよく続きます。\n\n「5時起き、22時帰宅は日課。」「自分磨きをやめることはない」「最近では、会う人会う人に目元を褒められるという」など、テロップのひと言ひと言にもくすっとしてしまう1本です。リールは、下のリンクから本人のInstagramでご覧ください。",
+    source: "https://www.instagram.com/reel/DgkMkuxP5xy/",
+    sourceLabel: "みりぃ本人のInstagramリールを見る（12月5日）",
+  },
+  {
     id: "2026-11-29-radio-seasidecircle-studio-story",
     date: "2026-11-29",
     activityIds: ["radio"],
