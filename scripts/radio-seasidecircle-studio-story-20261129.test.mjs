@@ -14,7 +14,7 @@ import {
 test("11/29 studio story NEWS shares the confirmed details", () => {
   const item = news.find(({ id }) => id === "2026-11-29-radio-seasidecircle-studio-story");
   assert.ok(item);
-  assert.equal(news[0], item);
+  assert.equal(news[1], item);
   assert.equal(item.date, "2026-11-29");
   assert.deepEqual(item.activityIds, ["radio"]);
   assert.match(item.body, /若気の至り/);

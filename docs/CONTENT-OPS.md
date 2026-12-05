@@ -1,3 +1,8 @@
+# 2026-12-05：本人Instagramの「ドキュメンタリー番組風リール」をNEWSへ追加
+
+- オーナー指定の本人リール（https://www.instagram.com/reel/DgkMkuxP5xy/）を、12月5日のPR投稿としてNEWSへ追加（ID `2026-12-05-instagram-documentary-reel`）。本人・投稿日・PR表記を公開された元投稿で確認済み。生活時間や移動の細部は本文に転載しない。
+- 動画や音源はサイトへ転載せず、本文からInstagramの元リールへ案内する。
+
 # 2026-11-27：NEWSのカテゴリ絞り込みと「確認状況・注記」欄
 
 - **カテゴリ**：`/news/` に「すべて / コンテスト / 配信 / ラジオ / 近況・SNS」の絞り込みと、各カードのカテゴリ表示を追加。`?category=contest|stream|radio|sns` で共有できる。HOME の Latest には絞り込みを出さない。

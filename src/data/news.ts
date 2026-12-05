@@ -311,6 +311,14 @@ const SEASIDE_CIRCLE_INSTAGRAM_URL = links.find(({ id }) => id === "fm-smw-ssc-i
 
 export const news: NewsItem[] = [
   {
+    id: "2026-12-05-instagram-documentary-reel",
+    date: "2026-12-05",
+    title: "みりぃのドキュメンタリー番組風リール（PR）",
+    body: "12月5日、みりぃがInstagramで「私のドキュメンタリー番組風リール見ていってね❓」と、番組仕立てでまつ毛ケアを紹介するリール（PR）を公開しました。ヘッドホン姿や鏡の前のカットも登場。動画は下のリンクから、本人のInstagramでご覧ください。",
+    source: "https://www.instagram.com/reel/DgkMkuxP5xy/",
+    sourceLabel: "みりぃ本人のInstagramリールを見る（12月5日）",
+  },
+  {
     id: "2026-11-29-radio-seasidecircle-studio-story",
     date: "2026-11-29",
     activityIds: ["radio"],
