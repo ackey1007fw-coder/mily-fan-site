@@ -17,7 +17,7 @@ test("final guide shows the confirmed final schedule and links to the official e
   assert.equal(finalGuide, finalGuideContent.final);
   assert.equal(finalGuide.heading, "MISS CIRCLE 2026 ファイナル");
   const body = text(finalGuide);
-  for (const fact of ["ファイナリスト", "Bブロック", "ENTRY No. 734", "12月6日 21:59", "12月6日 23:59", "1日1票", "12月12日 15:30", "品川インターシティホール", "非公式"]) {
+  for (const fact of ["最終日", "20:50", "ファイナリスト", "Bブロック", "ENTRY No. 734", "12月6日 21:59", "12月6日 23:59", "1日1票", "12月12日 15:30", "品川インターシティホール", "非公式"]) {
     assert.ok(body.includes(fact), fact);
   }
   assert.equal(finalGuide.cta.url, contest.entryUrl);
