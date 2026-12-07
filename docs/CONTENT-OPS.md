@@ -1,3 +1,10 @@
+# 2026-12-07：みりぃが紹介した配信仲間のSHOWROOMルーム集
+
+- オーナー依頼により、2026年12月7日 12:03–12:16 にみりぃ本人がファンルームへ投稿した「大好きな配信仲間」のルームリンクを、専用ページ `/activities/live/rooms/` に掲載する。
+- 本人の11枠・59ルーム・投稿順・ルーム名をそのまま使う。Slack経由の shortcode は標準Unicode絵文字へ変換し、それ以外の文字は改変しない。プロフィール文や写真は作らない。
+- 出典は非リンクの `SHOWROOMファンルーム`（個別permalinkなし、ファンルームへはアクセスしない）。このサイトは非公式のまとめであり、各ルームの運営ではない。
+- 到達経路はホームの Activities gateway と LIVE STREAM ページ。画像・imageManifest・Gallery・media.ts は追加しない。
+
 # 2026-12-05：本人Instagramの「ドキュメンタリー番組風リール」をNEWSへ追加
 
 - オーナー指定の本人リール（https://www.instagram.com/reel/DgkMkuxP5xy/）を、12月5日のPR投稿としてNEWSへ追加（ID `2026-12-05-instagram-documentary-reel`）。本人・投稿日・PR表記を公開された元投稿で確認済み。生活時間や移動の細部は本文に転載しない。

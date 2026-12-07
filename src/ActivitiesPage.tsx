@@ -14,6 +14,8 @@ import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { NewsImage } from "./components/NewsImage";
 import { StreamSongCatalog, StreamSongCatalogEntry, StreamSongClipsEntry } from "./components/StreamSongCatalog";
+import { IntroducedRoomsEntry } from "./components/IntroducedRoomsEntry";
+import { INTRODUCED_ROOMS_ROUTE } from "./data/introducedRooms";
 import {
   activities,
   type Activity,
@@ -195,9 +197,14 @@ function ActivityHubCard({ activity }: { activity: Activity }) {
         </a>
       </p>
       {activity.id === "live-stream" ? (
-        <a href={`${activity.route}#song-catalog`} className={`${secondaryCta} mt-3`}>
-          ♪ みりぃの歌リストを見る
-        </a>
+        <>
+          <a href={`${activity.route}#song-catalog`} className={`${secondaryCta} mt-3`}>
+            ♪ みりぃの歌リストを見る
+          </a>
+          <a href={INTRODUCED_ROOMS_ROUTE} className={`${secondaryCta} mt-3`}>
+            配信仲間のルーム集を見る
+          </a>
+        </>
       ) : null}
     </article>
   );
@@ -275,6 +282,7 @@ function ActivityHero({ activity }: { activity: Activity }) {
         {activity.id === "live-stream" ? <>
           <StreamSongCatalogEntry />
           <StreamSongClipsEntry />
+          <IntroducedRoomsEntry />
         </> : null}
       </div>
     </header>

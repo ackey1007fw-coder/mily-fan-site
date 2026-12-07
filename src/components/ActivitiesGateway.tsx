@@ -1,4 +1,8 @@
 import { activities } from "../data/activities";
+import {
+  INTRODUCED_ROOMS_PAGE_TITLE,
+  INTRODUCED_ROOMS_ROUTE,
+} from "../data/introducedRooms";
 import { ACTIVITIES_HUB_ROUTE } from "../lib/activityRoute";
 import { SECTION_ANCHOR_OFFSET } from "../lib/navigation";
 
@@ -32,12 +36,18 @@ export function ActivitiesGateway() {
             </li>
           ))}
         </ul>
-        <p className="mt-5">
+        <p className="mt-5 flex flex-wrap gap-3">
           <a
             href={ACTIVITIES_HUB_ROUTE}
             className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-sage px-5 py-2.5 text-sm font-semibold text-white hover:bg-sage-deep sm:w-auto"
           >
             Activities Hubを見る
+          </a>
+          <a
+            href={INTRODUCED_ROOMS_ROUTE}
+            className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-sage/30 bg-paper px-5 py-2.5 text-sm font-semibold text-sage-deep hover:bg-sage-soft sm:w-auto"
+          >
+            {INTRODUCED_ROOMS_PAGE_TITLE}
           </a>
         </p>
       </div>
