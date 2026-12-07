@@ -12,12 +12,35 @@ import { OCTOBER_31_FANROOM_URL } from "../data/oct31Plan";
 import { upcomingOct31Slots } from "../lib/oct31Plan";
 import { NOVEMBER_07_SCHEDULE_X_URL } from "../data/nov07Plan";
 import { upcomingNov07Slots } from "../lib/nov07Plan";
+import { DECEMBER_07_SCHEDULE_X_URL } from "../data/dec07Plan";
+import { upcomingDec07Slots } from "../lib/dec07Plan";
 
 export function AnnouncedStreamSchedule({ showSupportLink = true }: { showSupportLink?: boolean }) {
   const now = useSupportEventClock();
   const schedule = useStreamSchedule();
   const { roomUrl } = schedule;
   const showroomUrl = roomUrl ?? confirmedShowroomAction()?.url;
+  const december07Slots = upcomingDec07Slots(now);
+  if (december07Slots.length > 0) return (
+    <section id="announced-stream" className="scroll-mt-24 px-4 py-6">
+      <div className="mx-auto max-w-3xl rounded-3xl border border-sage/20 bg-paper-card p-5 shadow-card sm:p-6">
+        <h2 className="text-xl font-bold text-ink">12月7日・本人告知の配信予定</h2>
+        <p className="mt-2 text-sm leading-7 text-ink-muted">本人Xによると、同日の夜配信は22:00〜に変更です。終了時刻の案内はありません。</p>
+        <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+          {december07Slots.map(slot => <li key={slot.time} className="rounded-xl bg-sage-soft/50 px-4 py-3">
+            <p className="font-semibold text-ink">{formatSlotDate(slot)} {slot.time}開始予定</p>
+            {slot.note ? <p className="mt-1 text-sm text-ink-muted">{slot.note}</p> : null}
+          </li>)}
+        </ul>
+        <p className="mt-3 text-xs leading-6 text-ink-muted">2026年・JST。12月7日7:35の本人Xに基づく予定で、実配信の記録ではありません。終了時刻は未確認です。SHOWROOMの登録予定とは別に表示しています。</p>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <ExternalLink href={DECEMBER_07_SCHEDULE_X_URL} className="inline-flex min-h-11 items-center rounded-full border border-sage/30 px-4 py-2 text-sm font-semibold text-sage-deep">本人Xの予定告知を見る</ExternalLink>
+          {showroomUrl ? <ExternalLink href={showroomUrl} className="inline-flex min-h-11 items-center rounded-full bg-sage px-4 py-2 text-sm font-semibold text-white">みりぃのSHOWROOMへ</ExternalLink> : null}
+          {showSupportLink ? <a href="/support/" className="inline-flex min-h-11 items-center rounded-full border border-sage/30 px-4 py-2 text-sm font-semibold text-sage-deep">応援案内を見る</a> : null}
+        </div>
+      </div>
+    </section>
+  );
   const november07Slots = upcomingNov07Slots(now);
   if (november07Slots.length > 0) return (
     <section id="announced-stream" className="scroll-mt-24 px-4 py-6">

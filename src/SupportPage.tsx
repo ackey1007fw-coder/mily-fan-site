@@ -40,6 +40,7 @@ import { useTokyoNow } from "./lib/useTokyoNow";
 import { withFinalStreamAnnouncement } from "./lib/finalStreamAnnouncement";
 import { withOct31Plan } from "./lib/oct31Plan";
 import { withNov07Plan } from "./lib/nov07Plan";
+import { withDec07Plan } from "./lib/dec07Plan";
 
 const primaryCta =
   "inline-flex min-h-11 items-center justify-center rounded-full bg-sage px-5 py-2.5 text-sm font-semibold text-white hover:bg-sage-deep";
@@ -205,7 +206,7 @@ export default function SupportPage() {
     now,
   });
   const nowItems = selectSupportNow({ supportEvents, live, radio, now });
-  const calendar = withNov07Plan(withOct31Plan(withFinalStreamAnnouncement(buildSupportCalendar({
+  const calendar = withDec07Plan(withNov07Plan(withOct31Plan(withFinalStreamAnnouncement(buildSupportCalendar({
     contest,
     supportEvents,
     fanEvents: events,
@@ -215,7 +216,7 @@ export default function SupportPage() {
     includeRadio: true,
     now,
     daysAhead: radioOccurrenceDaysAhead,
-  }), { slots, manualSlots, roomUrl, availability }, now), now), now);
+  }), { slots, manualSlots, roomUrl, availability }, now), now), now), now);
   const pendingItems = calendar.pending;
   const voteSpotlight = selectHomePrioritySupport({
     contest,

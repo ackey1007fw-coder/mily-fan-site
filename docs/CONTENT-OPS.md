@@ -5,6 +5,15 @@
 - 出典は非リンクの `SHOWROOMファンルーム`（個別permalinkなし、ファンルームへはアクセスしない）。このサイトは非公式のまとめであり、各ルームの運営ではない。
 - 到達経路はホームの Activities gateway と LIVE STREAM ページ。画像・imageManifest・Gallery・media.ts は追加しない。
 
+# 2026-12-07：本人Xの夜配信変更（22:00〜）をNEWSと本人告知欄へ
+
+- 本人X（https://x.com/Mily_chan36/status/2129706343653364020 、2026-12-07 07:35 JST）で案内された同日の夜配信【22:00〜】への変更を、NEWSと本人告知の配信予定（HOME / SUPPORT / LIVE STREAM）へ追加。
+- 確認できた本文の範囲: 夜配信【22:00〜】に変更。終了時刻・番組名の案内はない。投稿は朝のあいさつを含むが、掲載は予定変更に限る。
+- 写真は転載・自動取得・hotlinkしない。出典は本人Xへのリンクのみ。AI顔生成はしない。
+- 登録予定API・`streamSchedule.ts` の fallback・実ライブ判定は変更しない（10/31・11/7と同じ）。SHOWROOMの登録枠とは別に本人告知を出す。
+- 12月7日 09:37 JST の返信（https://x.com/Mily_chan36/status/2129737023582020082 ）は第三者へのあいさつのみで配信案内を含まないため掲載しない。
+- 日常のコンテンツ追加のためProject Memoryは変更しない。
+
 # 2026-12-05：本人Instagramの「ドキュメンタリー番組風リール」をNEWSへ追加
 
 - オーナー指定の本人リール（https://www.instagram.com/reel/DgkMkuxP5xy/）を、12月5日のPR投稿としてNEWSへ追加（ID `2026-12-05-instagram-documentary-reel`）。本人・投稿日・PR表記を公開された元投稿で確認済み。生活時間や移動の細部は本文に転載しない。
