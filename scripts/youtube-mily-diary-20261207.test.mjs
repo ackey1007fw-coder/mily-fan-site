@@ -13,8 +13,8 @@ const read = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 test("12/7 Mily日記 NEWS keeps the confirmed YouTube details", () => {
   const item = news.find(({ id }) => id === NEWS_ID);
   assert.ok(item);
-  assert.equal(news[0], item);
-  assert.equal(sortNewsByDateDesc(news)[0], item);
+  assert.equal(news[1], item);
+  assert.equal(sortNewsByDateDesc(news)[1], item);
   assert.equal(item.date, "2026-12-07");
   assert.deepEqual(item.activityIds, ["miss-circle"]);
   assert.deepEqual(newsCategoriesOf(item), ["contest"]);

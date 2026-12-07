@@ -14,7 +14,7 @@ import {
 test("yamaokaya NEWS shares the confirmed details", () => {
   const item = news.find(({ id }) => id === "2026-11-26-instagram-yamaokaya-umihotaru");
   assert.ok(item);
-  assert.equal(news[4], item);
+  assert.equal(news[5], item);
   assert.equal(item.date, "2026-11-26");
   assert.equal(item.title, "大好きな友達と山岡家へ🍜 寒い日のラーメンと海ほたる");
   assert.equal(item.source, "https://www.instagram.com/p/DgM7i3xE_Bv/");
