@@ -331,6 +331,38 @@ describe("content verification invariants", () => {
       [],
     );
 
+    assert.deepEqual(
+      verifyNews([
+        {
+          ...validNews,
+          id: "youtube-embed-ok",
+          source: "https://www.youtube.com/watch?v=iK8vIR2VCk8",
+          youtubeEmbed: {
+            videoId: "iK8vIR2VCk8",
+            sourceUrl: "https://www.youtube.com/watch?v=iK8vIR2VCk8",
+            alt: "手書きのMily日記",
+          },
+        },
+      ]),
+      [],
+    );
+
+    const badYoutube = verifyNews([
+      {
+        ...validNews,
+        id: "youtube-embed-bad",
+        source: "https://www.youtube.com/watch?v=iK8vIR2VCk8",
+        youtubeEmbed: {
+          videoId: "not-a-real-id",
+          sourceUrl: "https://youtu.be/iK8vIR2VCk8",
+          alt: "",
+        },
+      },
+    ]);
+    assert.ok(badYoutube.some((error) => error.includes("confirmed YouTube watch URL")));
+    assert.ok(badYoutube.some((error) => error.includes("alt text")));
+    assert.ok(badYoutube.some((error) => error.includes("YouTube source must equal")));
+
     const invalid = verifyNews([
       {
         ...validNews,

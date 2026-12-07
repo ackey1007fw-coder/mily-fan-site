@@ -276,6 +276,26 @@ export function verifyNews(items) {
     if (item.message && !item.message.text?.trim()) {
       errors.push(`news "${item.id ?? "?"}" message needs text`);
     }
+    if (item.youtubeEmbed) {
+      const embed = item.youtubeEmbed;
+      const canonical =
+        /^https:\/\/www\.youtube\.com\/watch\?v=([A-Za-z0-9_-]{11})$/.exec(
+          embed.sourceUrl ?? "",
+        );
+      if (!canonical || canonical[1] !== embed.videoId) {
+        errors.push(
+          `news "${item.id ?? "?"}" youtubeEmbed needs a confirmed YouTube watch URL`,
+        );
+      }
+      if (!embed.alt?.trim()) {
+        errors.push(`news "${item.id ?? "?"}" youtubeEmbed needs alt text`);
+      }
+      if (item.source !== embed.sourceUrl) {
+        errors.push(
+          `news "${item.id ?? "?"}" YouTube source must equal youtubeEmbed.sourceUrl`,
+        );
+      }
+    }
     const mediaSlots = [
       ...(item.media ? [{ media: item.media, slot: "media" }] : []),
       ...(Array.isArray(item.additionalMedia)

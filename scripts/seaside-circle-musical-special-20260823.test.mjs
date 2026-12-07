@@ -73,6 +73,10 @@ const APPROVED_TALK_RECEIPTS = [
   { recap: "2026-10-03-asa-showroom", id: "Bnv7uihCrDQ", job: "12e4004af86745138b06d544a58e2552", request: "93ce469672ac46269bfc5cf129b75120" },
 ];
 const TALK_RECEIPT_HEADING = "## 2026-10-03 トーク縦動画4件の公開結果（API確認）";
+const CONFIRMED_NEWS_YOUTUBE = "https://www.youtube.com/watch?v=iK8vIR2VCk8";
+function withoutConfirmedNewsYoutube(text) {
+  return text.replaceAll(CONFIRMED_NEWS_YOUTUBE, "");
+}
 function withoutApprovedTalkReceiptLinks(text) {
   let inReceipts = false;
   return text.split(/\r?\n/).map(line => {
@@ -443,6 +447,12 @@ describe("2026-08-23 seaside circle musical special — privacy and routing", ()
           ? withoutApprovedSongLinks(text) : text;
         if (["docs/CONTENT-OPS.md", "docs/MEDIA.md"].includes(relative) && pattern === YOUTUBE_ARCHIVE_PATTERN) {
           checkedText = withoutApprovedTalkReceiptLinks(checkedText);
+        }
+        if (
+          ["src/data/news.ts", "docs/CONTENT-OPS.md"].includes(relative) &&
+          pattern === YOUTUBE_ARCHIVE_PATTERN
+        ) {
+          checkedText = withoutConfirmedNewsYoutube(checkedText);
         }
         assert.equal(pattern.test(checkedText), false, `${relative} ${pattern}`);
       }
