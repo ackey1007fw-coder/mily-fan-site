@@ -34,6 +34,7 @@ import { NewsImage } from "./NewsImage";
 import { NewsNotes } from "./NewsNotes";
 import { TikTokEmbedCard } from "./TikTokEmbedCard";
 import { XEmbedCard } from "./XEmbedCard";
+import { YouTubeEmbedCard } from "./YouTubeEmbedCard";
 
 function NewsLink({
   href,
@@ -139,6 +140,7 @@ export function NewsArticle({ item, now }: { item: NewsItem; now: number }) {
       {newsDisplayMedia(item).map((media) => (
         <NewsMediaBlock key={newsMediaKey(media)} media={media} />
       ))}
+      {item.youtubeEmbed ? <YouTubeEmbedCard embed={item.youtubeEmbed} /> : null}
       {item.xEmbed ? <XEmbedCard embed={item.xEmbed} /> : null}
       <NewsNotes notes={item.notes} />
 

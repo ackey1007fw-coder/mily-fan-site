@@ -208,6 +208,14 @@ export type NewsXEmbed = {
   alt: string;
 };
 
+/** NEWS-only YouTube iframe. Video files and thumbnails are not copied or hotlinked. */
+export type NewsYouTubeEmbed = {
+  /** 11-character YouTube video id from the watch URL. */
+  videoId: string;
+  sourceUrl: string;
+  alt: string;
+};
+
 /** Self-hosted still image that belongs to the post itself, not the Gallery. */
 export type NewsImageMedia = {
   kind: "image";
@@ -299,6 +307,8 @@ export type NewsItem = {
   media?: NewsMedia;
   /** NEWS-only outbound X embed, never propagated as an ActivityMediaItem. */
   xEmbed?: NewsXEmbed;
+  /** NEWS-only outbound YouTube embed, never propagated as an ActivityMediaItem. */
+  youtubeEmbed?: NewsYouTubeEmbed;
   /** Extra stills/videos on the same NEWS card. Lead image stays `media`. */
   additionalMedia?: NewsMedia[];
   message?: NewsMessage;
@@ -314,6 +324,20 @@ export function newsDisplayMedia(item: NewsItem): NewsMedia[] {
 const SEASIDE_CIRCLE_INSTAGRAM_URL = links.find(({ id }) => id === "fm-smw-ssc-instagram")!.url;
 
 export const news: NewsItem[] = [
+  {
+    id: "2026-12-07-youtube-mily-diary",
+    date: "2026-12-07",
+    activityIds: ["miss-circle"],
+    title: "ミスサークル2026最終日の『Mily日記』フル版",
+    body: "ミスサークル2026の最終日、12月6日の最終枠で、みりぃが手書きの『Mily日記』を見せてくれました。\n\nこれまでの歩みを、自分の字で残したノートです。ファン応援アーカイブのYouTubeに、そのフル版を12月7日に公開しました。下の動画からどうぞ。",
+    source: "https://www.youtube.com/watch?v=iK8vIR2VCk8",
+    sourceLabel: "ファン応援アーカイブのYouTubeで見る（12月7日）",
+    youtubeEmbed: {
+      videoId: "iK8vIR2VCk8",
+      sourceUrl: "https://www.youtube.com/watch?v=iK8vIR2VCk8",
+      alt: "ミスサークル2026最終日にみりぃが見せてくれた手書き『Mily日記』のフル版",
+    },
+  },
   {
     id: DECEMBER_07_NIGHT_STREAM_NEWS_ID,
     date: "2026-12-07",

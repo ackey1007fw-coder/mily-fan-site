@@ -5,7 +5,7 @@ import { news } from "../src/data/news.ts";
 test("12/5 documentary-style reel NEWS keeps the confirmed details", () => {
   const item = news.find(({ id }) => id === "2026-12-05-instagram-documentary-reel");
   assert.ok(item);
-  assert.equal(news[1], item);
+  assert.equal(news[2], item);
   assert.equal(item.date, "2026-12-05");
   assert.equal(item.source, "https://www.instagram.com/reel/DgkMkuxP5xy/");
   assert.equal(item.sourceLabel, "みりぃ本人のInstagramリールを見る（12月5日）");
