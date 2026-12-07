@@ -41,6 +41,7 @@ try {
         await page.goto(base + "/activities/live/#recap-2026-11-08-night-showroom", { waitUntil: "networkidle" });
         const recap = page.locator("#recap-2026-11-08-night-showroom");
         await recap.waitFor();
+        await page.waitForFunction(() => document.getElementById("recap-2026-11-08-night-showroom")?.open === true);
         assert.equal(await recap.getAttribute("open"), "");
         assert.match(await recap.innerText(), /夜は配信100日のありがとう/);
         assert.equal(await recap.locator("img").count(), 11);
