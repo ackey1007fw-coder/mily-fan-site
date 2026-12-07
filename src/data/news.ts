@@ -52,6 +52,10 @@ import { godivaNanaNewsImages } from "./godivaNanaPhotos.ts";
 import { RED_RIDING_HOOD_X_URL, redRidingHoodNewsImages } from "./redRidingHoodPhotos.ts";
 import { fourthRoundScheduleNewsImage, FOURTH_ROUND_SCHEDULE_X_URL, OCTOBER_8_SCHEDULE_X_URL } from "./fourthRoundStreamSchedule.ts";
 import { NOVEMBER_07_SCHEDULE_X_URL } from "./nov07Plan.ts";
+import {
+  DECEMBER_07_NIGHT_STREAM_NEWS_ID,
+  DECEMBER_07_SCHEDULE_X_URL,
+} from "./dec07Plan.ts";
 import { site } from "./site.ts";
 import { patonExTwoDayTwo } from "./patonExTwoDayTwo.ts";
 /**
@@ -310,6 +314,21 @@ export function newsDisplayMedia(item: NewsItem): NewsMedia[] {
 const SEASIDE_CIRCLE_INSTAGRAM_URL = links.find(({ id }) => id === "fm-smw-ssc-instagram")!.url;
 
 export const news: NewsItem[] = [
+  {
+    id: DECEMBER_07_NIGHT_STREAM_NEWS_ID,
+    date: "2026-12-07",
+    activityIds: ["live-stream"],
+    title: "夜配信は22:00〜に変更 本人Xの案内",
+    body: "12月7日7:35（日本時間）、みりぃがXで、同日の夜配信を【22:00〜】に変更すると案内しました。終了時刻の案内はありません。\n\n変更は本人の最新Xをご確認ください。",
+    notes: [
+      "本人による告知予定です。",
+      "実際の開始・終了を確認した配信記録ではありません。",
+    ],
+    source: DECEMBER_07_SCHEDULE_X_URL,
+    sourceLabel: "みりぃ本人のX投稿を見る（12月7日 07:35 JST）",
+    relatedUrl: "/support/",
+    ctaLabel: "配信予定・応援案内を見る",
+  },
   {
     id: "2026-12-05-instagram-documentary-reel",
     date: "2026-12-05",
