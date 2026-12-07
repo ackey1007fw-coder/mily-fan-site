@@ -98,12 +98,12 @@ test("12/7 NEWS is the sourced Latest lead without media or an invented end time
   const items = news.filter((item) => item.id === DECEMBER_07_NIGHT_STREAM_NEWS_ID);
   assert.equal(items.length, 1);
   const item = items[0];
-  assert.equal(news[1], item);
+  assert.equal(news[2], item);
   assert.equal(item.date, "2026-12-07");
   assert.deepEqual(item.activityIds, ["live-stream"]);
   assert.equal(item.source, DECEMBER_07_SCHEDULE_X_URL);
   assert.equal(
-    sortNewsByDateDesc(news.filter((entry) => entry.date <= item.date || entry.id === item.id))[1],
+    sortNewsByDateDesc(news.filter((entry) => entry.date <= item.date || entry.id === item.id))[2],
     item,
   );
   assert.match(item.title, /22:00/);
