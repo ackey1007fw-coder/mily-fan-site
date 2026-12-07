@@ -40,6 +40,7 @@ describe("NEWS categories", () => {
     assert.deepEqual(newsCategoriesOf(byId("2026-09-12-ohayo-panda-selfie")), ["contest", "stream"]);
     assert.deepEqual(newsCategoriesOf(byId("2026-09-05-tiktok-radio-portrait")), ["radio"]);
     assert.deepEqual(newsCategoriesOf(byId("2026-11-26-instagram-yamaokaya-umihotaru")), ["sns"]);
+    assert.deepEqual(newsCategoriesOf(byId("2026-12-07-instagram-american-dog")), ["sns"]);
     // Overrides never add Activity relations: propagation stays on activityIds only.
     assert.equal(byId("2026-09-12-ohayo-panda-selfie").activityIds, undefined);
   });

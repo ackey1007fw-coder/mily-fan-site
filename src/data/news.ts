@@ -1,3 +1,4 @@
+import { americanDogNewsImages } from "./americanDogPhotos.ts";
 import { seasideStudioStoryNewsImages } from "./seasideStudioStoryPhoto.ts";
 import { yamaokayaNewsImages } from "./yamaokayaPhotos.ts";
 import {
@@ -324,6 +325,20 @@ export function newsDisplayMedia(item: NewsItem): NewsMedia[] {
 const SEASIDE_CIRCLE_INSTAGRAM_URL = links.find(({ id }) => id === "fm-smw-ssc-instagram")!.url;
 
 export const news: NewsItem[] = [
+  {
+    id: "2026-12-07-instagram-american-dog",
+    date: "2026-12-07",
+    sameDayOrder: 1913,
+    title: "大好物アメリカンドック🍗🌭",
+    body: "12月7日19:13（日本時間）、みりぃがInstagramで、大好物のアメリカンドックを投稿しました。\n\n雨に降られて気分が下がっていたけれど、アメリカンドックを食べて元気になったと書いています。みんなの大好物も教えて、と呼びかけています。\n\n車内でアメリカンドックを持つ写真3点を、この記事とギャラリーに掲載しています。",
+    source: "https://www.instagram.com/p/DgpMC-ak1Kb/",
+    sourceLabel: "みりぃ本人のInstagram投稿を見る（12月7日）",
+    media: americanDogNewsImages[0],
+    additionalMedia: [
+      americanDogNewsImages[1],
+      americanDogNewsImages[2],
+    ],
+  },
   {
     id: "2026-12-07-youtube-mily-diary",
     date: "2026-12-07",

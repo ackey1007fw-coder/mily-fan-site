@@ -6,6 +6,9 @@ import {
 } from "../../src/lib/galleryItems.ts";
 
 const laterGalleryIds = new Set([
+  "mily-b284-01",
+  "mily-b284-02",
+  "mily-b284-03",
   "mily-b198-01",
   "mily-b198-02",
   "mily-b198-03",
