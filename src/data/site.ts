@@ -64,6 +64,10 @@ export function songClipsUrl(): string {
   return `${siteOrigin()}/activities/live/clips/`;
 }
 
+export function introducedRoomsUrl(): string {
+  return `${siteOrigin()}/activities/live/rooms/`;
+}
+
 export function radioMusicUrl(): string {
   return `${siteOrigin()}/activities/radio/music/`;
 }
@@ -140,6 +144,11 @@ ${activities
   )
   .join("")}  <url>
     <loc>${songClipsUrl()}</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>${introducedRoomsUrl()}</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>

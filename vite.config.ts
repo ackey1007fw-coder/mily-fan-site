@@ -6,6 +6,10 @@ import { canonicalUrl, dataLabUrl, dataLabFinalNightUrl, dataLabOgImageUrl, ogIm
 import { radioMusicPageMetadata, radioMusicPageStructuredData } from "./src/lib/radioMusicMetadata.ts";
 import { songClipsPageMetadata, songClipsPageStructuredData } from "./src/lib/songClipsMetadata.ts";
 import {
+  introducedRoomsPageMetadata,
+  introducedRoomsPageStructuredData,
+} from "./src/lib/introducedRoomsMetadata.ts";
+import {
   activityPageMetadata,
   activityPageStructuredData,
 } from "./src/lib/activityMetadata.ts";
@@ -199,6 +203,19 @@ function siteMetadataPlugin(): Plugin {
           "__SONG_CLIPS_JSON_LD__",
           JSON.stringify(songClipsPageStructuredData(), null, 2),
         )
+        .replaceAll("__INTRODUCED_ROOMS_PAGE_TITLE__", introducedRoomsPageMetadata.title)
+        .replaceAll(
+          "__INTRODUCED_ROOMS_PAGE_DESCRIPTION__",
+          introducedRoomsPageMetadata.description,
+        )
+        .replaceAll(
+          "__INTRODUCED_ROOMS_CANONICAL__",
+          introducedRoomsPageMetadata.canonical,
+        )
+        .replaceAll(
+          "__INTRODUCED_ROOMS_JSON_LD__",
+          JSON.stringify(introducedRoomsPageStructuredData(), null, 2),
+        )
         .replaceAll("__RADIO_MUSIC_PAGE_TITLE__", radioMusicPageMetadata.title)
         .replaceAll("__RADIO_MUSIC_PAGE_DESCRIPTION__", radioMusicPageMetadata.description)
         .replaceAll("__RADIO_MUSIC_CANONICAL__", radioMusicPageMetadata.canonical)
@@ -318,6 +335,7 @@ export default defineConfig({
         activityRadioMusic: "activities/radio/music/index.html",
         activityLive: "activities/live/index.html",
         activityLiveClips: "activities/live/clips/index.html",
+        activityLiveRooms: "activities/live/rooms/index.html",
         activityCampusGirls: "activities/campus-girls/index.html",
         storyRadio20260818: "stories/2026-08-18-radio/index.html",
         storySecondRound: "stories/second-round-2026/index.html",

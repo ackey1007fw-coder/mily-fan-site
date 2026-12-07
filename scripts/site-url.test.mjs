@@ -16,6 +16,7 @@ import {
   storiesIndexUrl,
   galleryUrl,
   songClipsUrl,
+  introducedRoomsUrl,
 } from "../src/data/site.ts";
 import { activities } from "../src/data/activities.ts";
 import { verifySiteUrlConsistency } from "./check-site-url.mjs";
@@ -32,6 +33,7 @@ describe("site.siteUrl metadata source of truth", () => {
     assert.equal(storiesIndexUrl(), `${origin}/stories/`);
     assert.equal(galleryUrl(), `${origin}/gallery/`);
     assert.equal(songClipsUrl(), `${origin}/activities/live/clips/`);
+    assert.equal(introducedRoomsUrl(), `${origin}/activities/live/rooms/`);
     for (const activity of activities) {
       assert.equal(activityUrl(activity.route), `${origin}${activity.route}`);
     }
@@ -49,6 +51,7 @@ describe("site.siteUrl metadata source of truth", () => {
     assert.match(sitemapXml(), new RegExp(`<loc>${storiesIndexUrl()}</loc>`));
     assert.match(sitemapXml(), new RegExp(`<loc>${galleryUrl()}</loc>`));
     assert.match(sitemapXml(), new RegExp(`<loc>${songClipsUrl()}</loc>`));
+    assert.match(sitemapXml(), new RegExp(`<loc>${introducedRoomsUrl()}</loc>`));
     for (const activity of activities) {
       assert.match(
         sitemapXml(),
