@@ -28,6 +28,7 @@ import {
 import { morningMakeupShowroomPhoto } from "./morningMakeupShowroomImage.ts";
 import { gandaBeforeNightStreamPhoto } from "./gandaBeforeNightStream.ts";
 import { americanDogPhotos } from "./americanDogPhotos.ts";
+import { odangoPhotos } from "./odangoPhotos.ts";
 import { yamaokayaPhotos } from "./yamaokayaPhotos.ts";
 import { finalistForestPhotos } from "./finalistForestPhotos.ts";
 import { komorebiShootPhotos } from "./komorebiShootPhotos.ts";
@@ -91,6 +92,7 @@ const FM_SMW_X_AFTER =
   "https://x.com/fm_smw856/status/2091499993102524714";
 
 export const media: MediaItem[] = [
+  ...odangoPhotos,
   ...americanDogPhotos,
   ...storyOhayoPhotos,
   ...autumnLeavesPhotos,
