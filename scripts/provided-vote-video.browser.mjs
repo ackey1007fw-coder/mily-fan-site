@@ -32,6 +32,7 @@ try {
     ["final", "2026-12-05T12:00:00+09:00"],
     ["last-ms", "2026-12-06T23:59:59.999+09:00"],
     ["ended", "2026-12-07T00:00:00+09:00"],
+    ["post-ceremony", "2026-12-13T00:00:00+09:00"],
   ]) {
     const page = await browser.newPage({ viewport: { width, height: 900 } });
     const errors = []; page.on("pageerror", error => errors.push(error.message));
@@ -44,9 +45,12 @@ try {
     assert.equal(await video.count(), 1, "Historical NEWS anchor retains its video at every boundary");
     assert.match(await card.innerText(), /撮影・投稿日時は未確認/);
     assert.equal(await card.locator(`a[href="${entryUrl}"]`).count(), 1);
-    assert.equal(await card.getByText(voteButton).count(), state === "ended" ? 0 : 1);
+    const ended = state === "ended" || state === "post-ceremony";
+    assert.equal(await card.getByText(voteButton).count(), ended ? 0 : 1);
     assert.doesNotMatch(await card.innerText(), /四次審査/);
-    if (state === "ended") {
+    if (ended) {
+      assert.doesNotMatch(await card.innerText(), /現在の投票案内|ページで投票する/);
+      assert.match(await card.locator(`a[href="${entryUrl}"]`).innerText(), /公式ページを見る/);
       assert.match(await card.innerText(), /ファイナルのWEB投票期間は終了しました/);
       assert.equal(await page.locator("#fourth-round-guide").count(), 0);
       await page.clock.resume();
@@ -64,7 +68,36 @@ try {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     assert.deepEqual(errors, []);
     await card.screenshot({ path: join(output, `${state}-${width}.png`) });
-    results.push({ width, state, time, status: "passed", videoRetained: true, expiryTimerChecked: state === "last-ms", fullPlaybackChecked: state === "ended" });
+    results.push({ width, state, time, status: "passed", videoRetained: true, expiryTimerChecked: state === "last-ms", fullPlaybackChecked: ended });
+    await page.close();
+  }
+  for (const width of [390, 1440]) {
+    const page = await browser.newPage({ viewport: { width, height: 900 } });
+    const errors = [];
+    page.on("pageerror", error => errors.push(error.message));
+    await page.route("**/*", route => new URL(route.request().url()).origin === origin ? route.continue() : route.fulfill({ status: 204, body: "" }));
+    await page.clock.setFixedTime(new Date("2026-12-13T08:00:00+09:00"));
+    for (const route of ["/", "/support/", "/activities/miss-circle/", "/profile/"]) {
+      await page.goto(origin + route, { waitUntil: "domcontentloaded" });
+      if (route === "/" || route === "/support/") {
+        const guide = page.locator("#final-guide");
+        await guide.waitFor();
+        assert.equal(await guide.count(), 1);
+        assert.match(await guide.innerText(), /ありがとうございました/);
+        assert.doesNotMatch(await guide.innerText(), /本日|15:30|投票する/);
+        assert.equal(await guide.getByRole("link", { name: /公式ENTRY 734ページを見る/ }).getAttribute("href"), entryUrl);
+        await guide.screenshot({ path: join(output, `guide-${route === "/" ? "home" : "support"}-${width}.png`) });
+      } else {
+        await page.getByText("コンテストの記録", { exact: true }).waitFor();
+        assert.equal(await page.getByText("ファイナリスト", { exact: true }).count(), 1);
+      }
+      assert.equal(await page.getByText("現在の審査段階", { exact: true }).count(), 0);
+      assert.equal(await page.locator('a[href*="/vote/misscircle2026/"]').count(), 0);
+      assert.equal(await page.getByText("ENTRY 734を応援する", { exact: true }).count(), 0);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      assert.deepEqual(errors, []);
+      results.push({ width, route, status: "passed", postCeremony: true });
+    }
     await page.close();
   }
   // The October 5 owner-provided X video exercises the landscape NEWS player.

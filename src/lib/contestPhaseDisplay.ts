@@ -1,3 +1,4 @@
+import { tokyoDateKey } from "./monthCalendar.ts";
 import type { ContestPhase } from "../data/contest.ts";
 import {
   missCircleFourthRoundShowroomReview,
@@ -10,6 +11,20 @@ import {
   formatShortTokyoDate,
   formatShortTokyoEndDate,
 } from "./supportCalendar.ts";
+
+/** 日付だけで記録した審査は、終了日の翌日（日本時間）から履歴として扱う。 */
+export function hasContestPhaseEnded(phase: ContestPhase | null, now: number): boolean {
+  return Boolean(phase?.end && tokyoDateKey(now) > phase.end);
+}
+
+export function contestPhaseStatus(phase: ContestPhase, now: number) {
+  const ended = hasContestPhaseEnded(phase, now);
+  return {
+    ended,
+    label: ended ? "コンテストの記録" : "現在の審査段階",
+    value: ended && phase.name === "ファイナル進出" ? "ファイナリスト" : phase.name,
+  };
+}
 
 type TokyoDateTime = {
   date: string;

@@ -111,10 +111,12 @@ describe("Seaside Circle TikTok surfaces", () => {
 
     assert.match(
       source,
-      /activity\.id === "miss-circle" && contest\.currentPhase/,
+      /activity\.id === "miss-circle" && phase && status/,
     );
-    assert.match(source, /contest\.currentPhase\.name/);
+    assert.match(source, /const phase = contest\.currentPhase/);
+    assert.match(source, /contestPhaseStatus\(phase, now\)/);
+    assert.match(source, /\{status\.value\}/);
     assert.match(source, /contest\.lastVerifiedAt/);
-    assert.match(source, /contest\.currentPhase\.source/);
+    assert.match(source, /href=\{phase\.source\}/);
   });
 });

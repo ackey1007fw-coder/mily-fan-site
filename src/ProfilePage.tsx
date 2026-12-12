@@ -1,5 +1,7 @@
 import { defaultSrc, featuredPhoto, srcSetFor } from "./data/media";
 import { contest } from "./data/contest";
+import { contestPhaseStatus } from "./lib/contestPhaseDisplay";
+import { useSupportEventClock } from "./lib/useSupportEventClock";
 import { links } from "./data/links";
 import {
   profile,
@@ -195,6 +197,9 @@ function ProfileBasics() {
 }
 
 function ProfileActivities() {
+  const now = useSupportEventClock();
+  const phase = contest.currentPhase;
+  const status = phase && contestPhaseStatus(phase, now);
   return (
     <section id="activities" className="scroll-mt-24 px-4 py-10 [content-visibility:auto] [contain-intrinsic-size:900px]">
       <div className="mx-auto max-w-3xl">
@@ -223,20 +228,20 @@ function ProfileActivities() {
                   </li>
                 ))}
               </ul>
-              {activity.id === "miss-circle" && contest.currentPhase ? (
+              {activity.id === "miss-circle" && phase && status ? (
                 <div className="mt-4 rounded-xl border border-sage/15 bg-sage-soft/45 p-4">
-                  <p className="text-xs font-semibold text-sage-deep">現在の審査段階</p>
+                  <p className="text-xs font-semibold text-sage-deep">{status.label}</p>
                   <p className="mt-1 font-bold leading-snug text-ink">
-                    {contest.currentPhase.name}
+                    {status.value}
                   </p>
                   <p className="mt-2 text-xs text-ink-muted">
                     {formatDate(contest.lastVerifiedAt)}時点
                   </p>
                   <ExternalLink
-                    href={contest.currentPhase.source}
+                    href={phase.source}
                     className="mt-3 inline-flex min-h-11 items-center rounded-full border border-sage/25 bg-paper px-3 py-2 text-xs font-medium leading-snug text-sage-deep hover:bg-sage-soft"
                   >
-                    審査段階の出典を見る
+                    {status.ended ? "大会公式サイトを見る" : "審査段階の出典を見る"}
                   </ExternalLink>
                 </div>
               ) : null}

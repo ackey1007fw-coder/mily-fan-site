@@ -297,13 +297,13 @@ export const showroomWingTakanawaEvent: SupportEvent = {
   priority: 85,
 };
 
-/** 主催者SCHEDULEで表彰式の日程・会場を2026-11-19に確認。 */
+/** 日程・会場は主催者SCHEDULE、開催実績は12月13日の主催者発表で確認。 */
 export const missCircleFinalCeremony: SupportEvent = {
   id: "miss-circle-2026-final-ceremony",
   activityId: "miss-circle",
   kind: "result",
   title: "表彰式（品川インターシティホール）",
-  note: "表彰式は品川インターシティホールで開かれます。本人はウェディングドレスで出るとInstagramで伝えています。",
+  note: "12月12日、品川インターシティホールで表彰式が開かれました。",
   schedule: {
     state: "confirmed-instant",
     at: "2026-12-12",
@@ -311,7 +311,7 @@ export const missCircleFinalCeremony: SupportEvent = {
     timezone: "Asia/Tokyo",
   },
   source: "https://www.misscircle.jp/",
-  verifiedAt: "2026-11-19",
+  verifiedAt: "2026-12-13",
   priority: 90,
 };
 
