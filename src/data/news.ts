@@ -1,5 +1,6 @@
 import { seasideStudioStoryNewsImages } from "./seasideStudioStoryPhoto.ts";
 import { americanDogNewsImages } from "./americanDogPhotos.ts";
+import { odangoNewsImages } from "./odangoPhotos.ts";
 import { yamaokayaNewsImages } from "./yamaokayaPhotos.ts";
 import {
   yamaokayaNightDriveVideo,
@@ -325,6 +326,15 @@ export function newsDisplayMedia(item: NewsItem): NewsMedia[] {
 const SEASIDE_CIRCLE_INSTAGRAM_URL = links.find(({ id }) => id === "fm-smw-ssc-instagram")!.url;
 
 export const news: NewsItem[] = [
+  {
+    id: "2026-12-08-instagram-odango-bag",
+    date: "2026-12-08",
+    title: "久しぶりのお団子ヘアと、お気に入りのもこもこバッグ",
+    body: "12月8日、みりぃが本人のInstagramで、髪をアップにした写真を投稿しました。\n\n髪をアップにするのは久しぶりで、大学1年生の頃はお団子やバレッタをよくつけていたと書いています。\n\nお気に入りトップ3に入るmuruaのもこもこバッグも紹介しています。着用の表記は、Tops・bag：murua_official、denim：zara、shoes：aland_jp です。\n\n写真6点を、この記事とギャラリーに掲載しています。",
+    sourceLabel: "みりぃ本人のInstagram投稿（12月8日）",
+    media: odangoNewsImages[0],
+    additionalMedia: odangoNewsImages.slice(1),
+  },
   {
     id: "2026-12-07-instagram-american-dog",
     date: "2026-12-07",

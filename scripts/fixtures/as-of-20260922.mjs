@@ -20,6 +20,7 @@ import { galleryVideos } from "../../src/data/galleryVideos.ts";
 import { media } from "../../src/data/media.ts";
 
 const newNewsIds = new Set([
+  "2026-12-08-instagram-odango-bag",
   "2026-12-07-instagram-american-dog",
   "2026-12-07-youtube-mily-diary",
   "2026-12-07-x-night-stream-2200",
@@ -105,5 +106,5 @@ for (let index = galleryVideos.length - 1; index >= 0; index--) {
   if (newVideoIds.has(galleryVideos[index].id)) galleryVideos.splice(index, 1);
 }
 for (let index = media.length - 1; index >= 0; index--) {
-  if (["mily-b145-03", "mily-b168-02"].includes(media[index].id) || media[index].id.startsWith("mily-b219-") || media[index].id.startsWith("mily-b277-") || media[index].id.startsWith("mily-b278-") || media[index].id.startsWith("mily-b280-") || media[index].id.startsWith("mily-b282-") || media[index].id.startsWith("mily-b283-") || media[index].id.startsWith("mily-b281-") || media[index].id.startsWith("mily-b284-")) media.splice(index, 1);
+  if (["mily-b145-03", "mily-b168-02"].includes(media[index].id) || media[index].id.startsWith("mily-b219-") || media[index].id.startsWith("mily-b277-") || media[index].id.startsWith("mily-b278-") || media[index].id.startsWith("mily-b280-") || media[index].id.startsWith("mily-b282-") || media[index].id.startsWith("mily-b283-") || media[index].id.startsWith("mily-b281-") || media[index].id.startsWith("mily-b284-") || media[index].id.startsWith("mily-b285-")) media.splice(index, 1);
 }

@@ -1,3 +1,55 @@
+## b285：2026-12-08 お団子ヘアともこもこバッグ 本人Instagram投稿
+
+- 出典は本人のInstagram投稿（2026-12-08、@mily_chan36、写真6点のカルーセル）。投稿URLは未確認のため記録しない（media.ts は `sourceUrl: null`、NEWSは非リンクの `sourceLabel`）。URLが確認できたら `src/data/odangoPhotos.ts` と NEWS `2026-12-08-instagram-odango-bag` に追記する。
+- 取得経路：オーナーが個人Googleドライブ（フォルダ「2026-12-08_IG_お団子ヘアともこもこバッグ」の01〜06）へ保存した6枚を、投稿順のまま使用（`owner-provided`）。受領時点でEXIF / IPTC / ICC / XMPなし（1620×2160）を確認済み。SNSの画像CDNからの取得やスクレイプはしていない。
+- 写真6点はGallery（media.ts）と NEWS `2026-12-08-instagram-odango-bag` の両方に掲載。縦構図のまま、クロップ・補正・ぼかし埋め・生成はしていない。
+- 公開派生は `pnpm media:build` で生成し、メタデータなしを再確認した。このrepoに `pnpm images:build` / `imageManifest` はなく、同じ役割は `media:build` と下の台帳が担う。
+
+| 原本・公開派生 | 寸法 | Bytes | SHA256 |
+| --- | --- | ---: | --- |
+| media/original/mily-b285-01-odango-standing.jpg | 1620×2160 | 590005 | 17b318353e14f917e3d8bf8cd6c5a249b262bf5dd141cbb74ef57d978d51738c |
+| public/media/gallery/mily-b285-01-odango-standing-480.jpg | 480×640 | 49683 | 25858f3123dec2c9ceb3f41baedc204f9c3ee67e4492ed319efb5475c07924cc |
+| public/media/gallery/mily-b285-01-odango-standing-480.webp | 480×640 | 39032 | 5fa51f44942a50df0d478f5c2d8f96f8c8ec34b593bccbfb5cf5fa8a871bc0d2 |
+| public/media/gallery/mily-b285-01-odango-standing-960.jpg | 960×1280 | 173500 | 966171345aebdf376ed6c1b17a10cc7f891ace1250b1c6e285fd5309018bd371 |
+| public/media/gallery/mily-b285-01-odango-standing-960.webp | 960×1280 | 119104 | a14a1202f505a7966cf0d4c01c86b88b7e14de7ce4ca9ba9f797c39f3c2be8c1 |
+| public/media/gallery/mily-b285-01-odango-standing-1600.jpg | 1600×2133 | 374637 | 93ee00d6639bb48354c6419a18c58cc879b3b417083995e4c03e8f0c259ccb5a |
+| public/media/gallery/mily-b285-01-odango-standing-1600.webp | 1600×2133 | 228510 | 34a3cdd98e638adeb4a96d213848a03f93730f5fc38a2e138a706aec145601eb |
+| media/original/mily-b285-02-bag-lean.jpg | 1620×2160 | 504627 | e01a1945ec431ac4b2d46229e1315edf9b40ef1555cc2ed5ecb93615ade33f7d |
+| public/media/gallery/mily-b285-02-bag-lean-480.jpg | 480×640 | 46029 | 58bb2d12204931b7fa158aa0ec95586e78d96aee4088e9d62ef680e97cfd9787 |
+| public/media/gallery/mily-b285-02-bag-lean-480.webp | 480×640 | 32188 | 41ad24c6d6f1b38d7fe314ab52be10e3d2d23975ae5ed06c209dd2bffeaacd89 |
+| public/media/gallery/mily-b285-02-bag-lean-960.jpg | 960×1280 | 149137 | f153611a785a8a33ba175d8254dc7a9e99c84ee6b1d0125b9c4be3d52d7ce235 |
+| public/media/gallery/mily-b285-02-bag-lean-960.webp | 960×1280 | 90152 | 2c7c88394491178c97a0ea218f4abd2b2d9a492ae54ab7f4b6cd351745df2b7e |
+| public/media/gallery/mily-b285-02-bag-lean-1600.jpg | 1600×2133 | 316789 | 1310d1df221c0b7e6fabdc958c4199f35ec40a36f31c2016ccbba9955ef4185e |
+| public/media/gallery/mily-b285-02-bag-lean-1600.webp | 1600×2133 | 170674 | 250e15d89e37f49635ce2bc3cb033510c514dc3a5f5651b18757e84a5fdc1c8e |
+| media/original/mily-b285-03-bag-side.jpg | 1620×2160 | 454896 | 14b83c9c53351d7b99d1d62b5fcb3c612c342074b8c9c28280ebc095acf28b32 |
+| public/media/gallery/mily-b285-03-bag-side-480.jpg | 480×640 | 42963 | 5356ee67952dfc32699a026c69aabf4f25585695945b322beb1760a17700b9c3 |
+| public/media/gallery/mily-b285-03-bag-side-480.webp | 480×640 | 28298 | de45754385eabbc667a58c7962215d8fe176110819a984824855bfb0209519bf |
+| public/media/gallery/mily-b285-03-bag-side-960.jpg | 960×1280 | 132919 | 6e3aec1c7138c836e685f700979e7337f2ea68887d8bfe1c625e7e596ab7aafa |
+| public/media/gallery/mily-b285-03-bag-side-960.webp | 960×1280 | 75700 | b836fc9ed0cbbae6859c53cc12f98e2e73fd3d61864b6a23130a13c01f145eb7 |
+| public/media/gallery/mily-b285-03-bag-side-1600.jpg | 1600×2133 | 278911 | 93ab8cfd489193cd6833c7b980c7a118a68aec79edb07a103345de71aef4c34b |
+| public/media/gallery/mily-b285-03-bag-side-1600.webp | 1600×2133 | 142614 | 7e4f131c96815f5d56555872623fc563f360a0f463a3019eddf5305b6667c67f |
+| media/original/mily-b285-04-closeup.jpg | 1620×2160 | 441685 | bc7c9d1a79b34a784cd08ff63d2cca2bc5718b5a702a4098556202a9bac85f8f |
+| public/media/gallery/mily-b285-04-closeup-480.jpg | 480×640 | 44164 | 04c8b527fe3910d656c99abebe872a19ece4700bdb379622f3363bd71ca0ab20 |
+| public/media/gallery/mily-b285-04-closeup-480.webp | 480×640 | 28318 | bfcf1c8246954ee0600e637d1cd7ae90f7be270eed459f275a724949e6b1069a |
+| public/media/gallery/mily-b285-04-closeup-960.jpg | 960×1280 | 130338 | d536f069833f853de22f46dd0456f8bb5202c4989313acf2b2c41945e262694c |
+| public/media/gallery/mily-b285-04-closeup-960.webp | 960×1280 | 69988 | 7772deee0fb69e9a3d37eb8d4d850c3fe033a3538af89c1e13e1568e034d22ed |
+| public/media/gallery/mily-b285-04-closeup-1600.jpg | 1600×2133 | 269644 | a32c79e62865974739c2a7e5060453bff1ffd53968570c300349f5f4077459d2 |
+| public/media/gallery/mily-b285-04-closeup-1600.webp | 1600×2133 | 134134 | c1d9a54bcacf45ec9a6d11a2cf5799c0ea913cca77a1c6d3a01bdf320bf5fcee |
+| media/original/mily-b285-05-hand-hair.jpg | 1620×2160 | 585590 | 908adc9126795ecb7a85c934d945804704d0e1e5effe416df21c0c12456b2307 |
+| public/media/gallery/mily-b285-05-hand-hair-480.jpg | 480×640 | 49513 | 8e962dfc4270a08c29fd080dd7f46610164f49c6765642f03d435638edbcd0d0 |
+| public/media/gallery/mily-b285-05-hand-hair-480.webp | 480×640 | 39836 | 5103c5cccb96d0704831b7a588b3033f15f2a4667d149a48c0c632ddbce51ec6 |
+| public/media/gallery/mily-b285-05-hand-hair-960.jpg | 960×1280 | 173207 | e9cac1e4958f428079b65b4daa60511c4017489944164491a89ed7f082d33feb |
+| public/media/gallery/mily-b285-05-hand-hair-960.webp | 960×1280 | 124094 | 884f3e6e5fd3095adbabc05acdee3edfd6002ef880e622120e37895c0b0fc69f |
+| public/media/gallery/mily-b285-05-hand-hair-1600.jpg | 1600×2133 | 374890 | 3655364d9bf920820e29d28ed6e0b7e94aa2cf738f96de6a34101460c11117d3 |
+| public/media/gallery/mily-b285-05-hand-hair-1600.webp | 1600×2133 | 233878 | 4aaaf2cddd9b26616d381a20fa52c7a7f4cc3f0400dd039dafc5744624e7b7b4 |
+| media/original/mily-b285-06-pocket-pose.jpg | 1620×2160 | 579957 | 872022a8219ed6481ba41759001fc2f7405c2f2c87db9d0c77c63a16cc6f21d7 |
+| public/media/gallery/mily-b285-06-pocket-pose-480.jpg | 480×640 | 50036 | 0ec03d69018f2b89b50ba1bb87cda52526e4d7495d407e980fb066642b7a8199 |
+| public/media/gallery/mily-b285-06-pocket-pose-480.webp | 480×640 | 40120 | c9c573a935499dc0de182f24a564dd9ec27cf7ed7d8c70b5c286a9c1127e4218 |
+| public/media/gallery/mily-b285-06-pocket-pose-960.jpg | 960×1280 | 172909 | c100690295b6c2eebb59dd84bbd22730eb49648e913eff7ed1b2910f768c3616 |
+| public/media/gallery/mily-b285-06-pocket-pose-960.webp | 960×1280 | 121210 | a8cdc516fad2e6d27537dd0b9ff7fdb8408fc16a650e52aa5d8d828f327229a4 |
+| public/media/gallery/mily-b285-06-pocket-pose-1600.jpg | 1600×2133 | 371516 | 5c51341f9edd7fe37b951b84618753bef19585b1af57e70e0d7d317194cebfb1 |
+| public/media/gallery/mily-b285-06-pocket-pose-1600.webp | 1600×2133 | 235092 | 80fdb154b0d58fd3d0dd30cbfc6e65e64b27c5d278491d89d4337d09f60c6c30 |
+
 ## b284：2026-12-07 大好物のアメリカンドック 本人Instagram投稿
 
 - 出典は本人のInstagram投稿（2026-12-07 19:13 JST投稿、https://www.instagram.com/p/DgpMC-ak1Kb/）。オーナー指定により取得。

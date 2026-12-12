@@ -1,3 +1,11 @@
+# 2026-12-08：本人Instagramのお団子ヘア投稿をNEWSとGalleryへ追加
+
+- オーナーが個人Googleドライブへ保存した写真6点（1620×2160、投稿順）をNEWS 1件とGalleryに追加（ID `2026-12-08-instagram-odango-bag`、batch b285）。
+- 本人Instagram（@mily_chan36）の2026-12-08投稿のURLは未確認。推測で埋めず、NEWSは非リンクの出典ラベルのみ。確認できたらURLを追記する。
+- 本文はキャプションにあることだけ：久しぶりに髪をアップにしたこと、大学1年生の頃はお団子やバレッタをよくつけていたこと、お気に入りトップ3に入るmuruaのもこもこバッグの紹介、着用表記（Tops・bag：murua_official、denim：zara、shoes：aland_jp）。推測・関係の示唆・「公式」「公認」は書かない。
+- 公開派生は `pnpm media:build` で生成し、メタデータなしを確認。顔・身体・背景の生成や補正、クロップ、ぼかし埋めはしていない。
+- 日常のコンテンツ追加のためProject Memoryは変更しない。Draft PRのみ。Ready・mergeはしない。
+
 # 2026-12-07：本人Instagramのアメリカンドック投稿をNEWSとGalleryへ追加
 
 - オーナー指定の本人Instagram投稿（https://www.instagram.com/p/DgpMC-ak1Kb/ 、2026-12-07 19:13 JST、@mily_chan36）をNEWS 1件とGalleryに追加（ID `2026-12-07-instagram-american-dog`、batch b284）。

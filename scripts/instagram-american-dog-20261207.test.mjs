@@ -20,8 +20,8 @@ test("2026-12-07 アメリカンドック Instagram投稿 — NEWS", () => {
   const item = matching[0];
 
   assert.deepEqual(verifyNews(news), []);
-  assert.equal(news[0], item);
-  assert.equal(sortNewsByDateDesc(news)[0], item);
+  assert.equal(news[1], item);
+  assert.equal(sortNewsByDateDesc(news)[1], item);
   assert.equal(item.date, "2026-12-07");
   assert.equal(item.source, POST_URL);
   assert.equal(item.sourceLabel, "みりぃ本人のInstagram投稿を見る（12月7日）");
