@@ -8,7 +8,8 @@ import { recapSourceDisclosure } from "../src/lib/recapSourceDisclosure.ts";
 test("11/13 night slot 1: one recap, reviewed stills and talk-only clips with original audio", () => {
   assert.equal(streamRecaps.find(r => r.id === recap.id), recap);
   assert.equal(streamRecaps.filter(r => r.id === recap.id).length, 1);
-  assert.equal(streamRecaps[1], recap);
+  const november = streamRecaps.filter(item => item.date.startsWith("2026-11-"));
+  assert.equal(november[1], recap);
   assert.equal(recap.broadcastLabel, "20:45頃〜 約64分");
   for (const key of ["songs", "singingExcerpts"]) assert.equal(recap[key], undefined);
   assert.equal(recap.gallery.length, 10);
