@@ -6,9 +6,9 @@ import { contest } from "./contest.ts";
  * 表示の切り替えは `finalGuidePhase` を書き換えるだけで行う。
  * - "final"           : ファイナル審査中（〜2026-12-06）
  * - "awaitingResults" : 審査終了後、表彰式まで（2026-12-07〜）
- * - "result"          : 表彰式以降（2026-12-12〜）。結果の事実は公式発表を
- *                        確認してから `result` の文言へ反映する。未確認の順位・
- *                        受賞を書かない。
+ * - "result"          : 表彰式当日以降（2026-12-12〜）。結果の事実は本人発表・
+ *                        公式発表で確認できたものだけを `result` の文言へ反映
+ *                        する。未確認の順位・受賞を書かない。
  */
 export type FinalGuidePhase = "final" | "awaitingResults" | "result";
 
@@ -22,7 +22,7 @@ export type FinalGuideContent = {
   note: string;
 };
 
-export const finalGuidePhase: FinalGuidePhase = "final";
+export const finalGuidePhase: FinalGuidePhase = "result";
 
 const EYEBROW = "MISS CIRCLE 2026 · ENTRY No. 734";
 const NOTE = "日時は日本時間です。最新の案内は公式ページをご確認ください。ファン制作の非公式案内です。";
@@ -50,9 +50,12 @@ export const finalGuideContent: Record<FinalGuidePhase, FinalGuideContent> = {
   },
   result: {
     eyebrow: EYEBROW,
-    heading: "MISS CIRCLE 2026 表彰式",
-    lead: "表彰式の結果は、公式の発表をご確認ください。",
-    items: [],
+    heading: "MISS CIRCLE 2026 ファイナル",
+    lead: "ファイナル審査は12月6日に終了しました。みりぃ（三橋莉子）はファイナリスト（Bブロック・ENTRY No. 734）として最後まで駆け抜けました。応援ありがとうございました。",
+    items: [
+      "後半戦の結果：10位・3,078,585pt（12月7日、本人発表）",
+      "表彰式：本日12月12日 15:30・品川インターシティホール（ウェディングドレスで出席）",
+    ],
     cta: { label: "公式ENTRY 734ページを見る", url: contest.entryUrl },
     note: NOTE,
   },
