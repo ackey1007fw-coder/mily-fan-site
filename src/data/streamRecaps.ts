@@ -1,3 +1,10 @@
+import { streamRecap1210Night } from "./streamRecap1210Night.ts";
+import { streamRecap1209Night } from "./streamRecap1209Night.ts";
+import { streamRecap1209Day } from "./streamRecap1209Day.ts";
+import { streamRecap1208Night } from "./streamRecap1208Night.ts";
+import { streamRecap1206Night } from "./streamRecap1206Night.ts";
+import { streamRecap1206Morning } from "./streamRecap1206Morning.ts";
+import { streamRecap1201Morning } from "./streamRecap1201Morning.ts";
 import { streamRecap1113Night2 } from "./streamRecap1113Night2.ts";
 import { streamRecap20261113Night } from "./streamRecap20261113Night.ts";
 import { streamRecap1109Night } from "./streamRecap1109Night.ts";
@@ -384,6 +391,13 @@ export {
 
 /** 新しい配信メモを先頭へ。 */
 export const streamRecaps: StreamRecap[] = [
+  streamRecap1210Night,
+  streamRecap1209Night,
+  streamRecap1209Day,
+  streamRecap1208Night,
+  streamRecap1206Night,
+  streamRecap1206Morning,
+  streamRecap1201Morning,
   streamRecap1113Night2,
   streamRecap20261113Night,
   streamRecap1109Night,

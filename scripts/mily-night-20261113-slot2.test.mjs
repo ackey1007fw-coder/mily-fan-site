@@ -9,8 +9,7 @@ import { recapSourceDisclosure } from "../src/lib/recapSourceDisclosure.ts";
 test("11/13 night slot 2: one recap ahead of slot 1, reviewed stills, no songs section", () => {
   assert.equal(streamRecaps.find(r => r.id === recap.id), recap);
   assert.equal(streamRecaps.filter(r => r.id === recap.id).length, 1);
-  assert.equal(streamRecaps[0], recap);
-  assert.equal(streamRecaps[1], slot1);
+  assert.equal(streamRecaps[streamRecaps.indexOf(recap) + 1], slot1);
   assert.equal(recap.broadcastLabel, "22:01頃〜 約82分");
   for (const key of ["songs", "singingExcerpts"]) assert.equal(recap[key], undefined);
   assert.equal(recap.gallery.length, 10);

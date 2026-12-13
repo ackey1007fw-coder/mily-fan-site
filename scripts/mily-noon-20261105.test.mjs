@@ -9,8 +9,9 @@ const read = p => readFileSync(new URL("../" + p, import.meta.url), "utf8");
 const text = JSON.stringify(recap);
 
 test("11/5 noon: below 11/8 night and above 11/5 morning, recording-relative timestamps", () => {
-  assert.equal(streamRecaps[5], recap);
-  assert.equal(streamRecaps[6], morning);
+  const november = streamRecaps.filter(item => item.date.startsWith("2026-11-"));
+  assert.equal(november[5], recap);
+  assert.equal(november[6], morning);
   assert.equal(recap.id, "2026-11-05-noon-showroom");
   assert.equal(recap.broadcastLabel, "14:45頃〜 約31分");
   assert.equal(recap.timestampBasis, undefined);
