@@ -1,3 +1,4 @@
+import { night13, night14 } from "./streamRecap202612Nights.ts";
 import { streamRecap1113Night2 } from "./streamRecap1113Night2.ts";
 import { streamRecap20261113Night } from "./streamRecap20261113Night.ts";
 import { streamRecap1109Night } from "./streamRecap1109Night.ts";
@@ -384,6 +385,8 @@ export {
 
 /** 新しい配信メモを先頭へ。 */
 export const streamRecaps: StreamRecap[] = [
+  night14,
+  night13,
   streamRecap1113Night2,
   streamRecap20261113Night,
   streamRecap1109Night,

@@ -1,3 +1,7 @@
+## 2026-12-15　夜の配信メモ2件と短尺7本
+
+12月13日の表彰式の振り返りと12月14日のラジオ配信をLIVE STREAMに追加。各見どころに確認済みの短尺を掲載。出典は三橋莉子本人のSHOWROOM配信（https://www.showroom-live.com/r/circle2026_0734 ）。
+
 # 2026-12-07：本人Instagramのアメリカンドック投稿をNEWSとGalleryへ追加
 
 - オーナー指定の本人Instagram投稿（https://www.instagram.com/p/DgpMC-ak1Kb/ 、2026-12-07 19:13 JST、@mily_chan36）をNEWS 1件とGalleryに追加（ID `2026-12-07-instagram-american-dog`、batch b284）。
