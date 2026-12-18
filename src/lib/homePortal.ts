@@ -5,7 +5,7 @@ import {
   type SupportEvent,
 } from "../data/supportEvents.ts";
 import { ACTIVITIES_HUB_ROUTE } from "./activityRoute.ts";
-import { contestPhaseDisplayNote } from "./contestPhaseDisplay.ts";
+import { contestPhaseDisplayNote, hasContestPhaseEnded } from "./contestPhaseDisplay.ts";
 import { tokyoDateKey } from "./monthCalendar.ts";
 import { SUPPORT_HUB_ROUTE } from "./supportHub.ts";
 import { patonVoteLiveNote } from "./patonVoteLiveCopy.ts";
@@ -231,13 +231,14 @@ function selectHomePrioritySupportBase(input: Parameters<typeof selectHomeVoteSp
   return vote;
 }
 
-function contestVoteAction(contest: Contest): HomeVoteAction {
+function contestVoteAction(contest: Contest, now: number): HomeVoteAction {
+  const ended = hasContestPhaseEnded(contest.currentPhase, now);
   return {
     kind: "contest",
-    label: `${contest.entryNumber}を応援する`,
+    label: ended ? `${contest.entryNumber}を見る` : `${contest.entryNumber}を応援する`,
     url: contest.entryUrl,
     title: contest.contestName,
-    ...(contest.currentPhase
+    ...(!ended && contest.currentPhase
       ? { note: contestPhaseDisplayNote(contest.currentPhase) }
       : {}),
   };
@@ -285,7 +286,7 @@ export function selectHomeVoteAction(input: {
     };
   }
 
-  return contestVoteAction(input.contest);
+  return contestVoteAction(input.contest, input.now);
 }
 
 /**
@@ -296,7 +297,7 @@ export function selectHomeVoteActions(
   input: Parameters<typeof selectHomeVoteAction>[0],
 ): [HomeVoteAction, ...HomeVoteAction[]] {
   const primary = selectHomeVoteAction(input);
-  const contestAction = contestVoteAction(input.contest);
+  const contestAction = contestVoteAction(input.contest, input.now);
 
   return primary.url === contestAction.url
     ? [primary]

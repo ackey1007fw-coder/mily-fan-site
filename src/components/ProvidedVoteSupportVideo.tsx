@@ -23,7 +23,7 @@ export function ProvidedVoteSupportVideo() {
             動画を再生できない場合は、<a href={providedVoteVideo.src} className="underline">投票応援動画を開く</a>。
           </video>
           <figcaption id="vote-support-video-description" className="mt-3 text-xs leading-6 text-ink-muted">
-            オーナー提供の動画（5秒・音声なし）。撮影・投稿日時は未確認です。動画内の「3日目」は投稿時点の文言で、現在の日程を示すものではありません。動画内のリンク表示はタップできません。現在の投票案内は下の公式リンクからご確認ください。
+            当時の投票応援動画です（5秒・音声なし）。撮影・投稿日時は未確認です。動画内の「3日目」は当時の表記で、現在の日程を示すものではありません。動画内のリンクはタップできません。
           </figcaption>
         </figure>
         {voteOpen ? (
@@ -33,7 +33,7 @@ export function ProvidedVoteSupportVideo() {
           </div>
         ) : (
           <div className="mt-4">
-            <p className="text-sm leading-7 text-ink-muted">ファイナルのWEB投票期間は終了しました。最新の案内は公式ページをご確認ください。</p>
+            <p className="text-sm leading-7 text-ink-muted">ファイナルのWEB投票期間は終了しました。みりぃのプロフィールは公式ENTRY 734ページでご覧いただけます。</p>
             <ExternalLink href={contest.entryUrl} className="mt-2 inline-flex min-h-11 items-center font-semibold text-sage-deep underline">ENTRY 734・公式ページを見る</ExternalLink>
           </div>
         )}

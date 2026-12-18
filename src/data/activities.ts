@@ -46,6 +46,7 @@ export const activities: Activity[] = [
       "miss-circle-2026-entry-734",
       "miss-circle-2026-third-round",
       "miss-circle-2026-semifinal-advance",
+      "miss-circle-2026-final-advance",
     ],
     relatedStorySlugs: [
       "2026-10-15-semifinal",

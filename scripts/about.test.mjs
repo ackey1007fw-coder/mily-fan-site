@@ -64,10 +64,12 @@ describe("detailed profile provenance", () => {
     );
 
     assert.match(source, /import \{ contest \} from "\.\/data\/contest"/);
-    assert.match(source, /activity\.id === "miss-circle" && contest\.currentPhase/);
-    assert.match(source, /contest\.currentPhase\.name/);
+    assert.match(source, /activity\.id === "miss-circle" && phase && status/);
+    assert.match(source, /const phase = contest\.currentPhase/);
+    assert.match(source, /contestPhaseStatus\(phase, now\)/);
+    assert.match(source, /\{status\.value\}/);
     assert.match(source, /contest\.lastVerifiedAt/);
-    assert.match(source, /contest\.currentPhase\.source/);
+    assert.match(source, /href=\{phase\.source\}/);
     assert.match(source, /href=\{contest\.entryUrl\}/);
     assert.doesNotMatch(source, /const ENTRY_URL/);
     assert.doesNotMatch(source, /"3次審査進出"/);

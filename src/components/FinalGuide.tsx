@@ -7,8 +7,8 @@ export function FinalGuide() {
     <section id="final-guide" aria-labelledby="final-guide-heading" className="scroll-mt-24 px-4 py-6">
       <div className="mx-auto max-w-3xl rounded-3xl border border-apricot/50 bg-paper-card p-5 shadow-card sm:p-6">
         <p className="text-xs font-semibold text-sage-deep">{guide.eyebrow}</p>
-        <h2 id="final-guide-heading" className="mt-2 text-2xl font-bold text-ink">{guide.heading}</h2>
-        <p className="mt-3 text-sm leading-7 text-ink">{guide.lead}</p>
+        <h2 id="final-guide-heading" className="mt-2 text-lg font-bold tracking-tight text-ink sm:text-2xl">{guide.heading}</h2>
+        <p className="mt-3 whitespace-pre-line text-sm leading-7 text-ink">{guide.lead}</p>
         {guide.items.length > 0 ? (
           <ul className="mt-3 space-y-1 rounded-2xl bg-sage-soft/35 p-4 text-sm font-semibold leading-7 text-ink">
             {guide.items.map((item) => <li key={item}>{item}</li>)}

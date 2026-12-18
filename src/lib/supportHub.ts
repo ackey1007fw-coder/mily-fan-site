@@ -13,7 +13,7 @@ import {
   tokyoToday,
 } from "./bannerState.ts";
 import type { LiveView } from "./realtimeStore.ts";
-import { appendContestOfficialWindows } from "./contestPhaseDisplay.ts";
+import { appendContestOfficialWindows, hasContestPhaseEnded } from "./contestPhaseDisplay.ts";
 import {
   adaptContestSchedule,
   adaptSupportEvents,
@@ -75,7 +75,7 @@ export function selectSupportToday(input: {
   const items: SupportTodayItem[] = [];
   const phase = input.contest.currentPhase;
 
-  if (phase) {
+  if (phase && !hasContestPhaseEnded(phase, input.now)) {
     const verified = `${input.contest.lastVerifiedAt.replace(/-/g, ".")}確認`;
     const period =
       phase.start && phase.end

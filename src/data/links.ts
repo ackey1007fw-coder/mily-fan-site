@@ -99,7 +99,7 @@ export const links: SiteLink[] = [
     id: "miss-circle-2026-734",
     label: "MISS CIRCLE CONTEST 2026 ENTRY 734",
     url: "https://2026.misscircle.jp/entry/734",
-    note: "投票方法・最新情報はENTRY 734ページへ。",
+    note: "三橋莉子さんの公式プロフィール。",
   },
   missCircleWebVoteLink,
   missCircleShowroomEventLink,

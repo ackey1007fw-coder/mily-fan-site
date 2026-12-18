@@ -45,6 +45,7 @@ import {
   appendContestOfficialWindows,
   contestOfficialWindowLines,
   contestPhaseDateRangeLabel,
+  contestPhaseStatus,
 } from "./lib/contestPhaseDisplay";
 import { resolveNewsLinks } from "./lib/newsLinks";
 import { useMilyRealtimeStatus } from "./lib/useMilyRealtimeStatus";
@@ -106,14 +107,16 @@ function StatusLine({
 }
 
 function HubMissCircleStatus() {
+  const now = useSupportEventClock();
   if (!contest.currentPhase) return null;
+  const status = contestPhaseStatus(contest.currentPhase, now);
   const range = contestPhaseDateRangeLabel(contest.currentPhase);
   const verified = `${formatDate(contest.lastVerifiedAt)}確認`;
   return (
     <StatusLine
-      label="現在の審査段階"
-      value={contest.currentPhase.name}
-      note={appendContestOfficialWindows(
+      label={status.label}
+      value={status.value}
+      note={status.ended ? range ?? undefined : appendContestOfficialWindows(
         range ? `${range} / ${verified}` : verified,
         contest.currentPhase,
       )}
@@ -290,19 +293,21 @@ function ActivityHero({ activity }: { activity: Activity }) {
 }
 
 function MissCircleCurrent() {
+  const now = useSupportEventClock();
   if (!contest.currentPhase) return null;
+  const status = contestPhaseStatus(contest.currentPhase, now);
   const range = contestPhaseDateRangeLabel(contest.currentPhase);
-  const windows = contestOfficialWindowLines(contest.currentPhase);
+  const windows = status.ended ? [] : contestOfficialWindowLines(contest.currentPhase);
   return (
     <section aria-labelledby="contest-current" className="px-4 pb-10">
       <div className="mx-auto max-w-3xl rounded-3xl border border-sage/20 bg-sage-soft/45 p-5 shadow-card sm:p-7">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sage-deep">
-          Current
+          {status.ended ? "Archive" : "Current"}
         </p>
         <h2 id="contest-current" className="mt-2 text-2xl font-bold text-ink">
-          現在の審査段階
+          {status.label}
         </h2>
-        <p className="mt-4 text-2xl font-bold text-ink">{contest.currentPhase.name}</p>
+        <p className="mt-4 text-2xl font-bold text-ink">{status.value}</p>
         {range ? (
           <p className="mt-2 text-sm font-semibold text-ink">{range}</p>
         ) : null}
@@ -321,7 +326,7 @@ function MissCircleCurrent() {
             ENTRY 734を見る
           </ExternalLink>
           <ExternalLink href={contest.currentPhase.source} className={secondaryCta}>
-            審査段階の出典を見る
+            {status.ended ? "大会公式サイトを見る" : "審査段階の出典を見る"}
           </ExternalLink>
         </div>
       </div>
